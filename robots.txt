@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qidarsarhan.github.io/release-thread/sitemap.xml
