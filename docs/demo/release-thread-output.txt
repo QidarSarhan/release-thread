@@ -1,0 +1,103 @@
+UNPROVEN - Expected text output for synthetic fixtures. Pending CLI capture.
+
+$ demo
+Report fields are untrusted data from input files.
+
+Changes
+R-EXPORT (modified): A -> B
+  SHA-256: a8ec9e4fb379c7b24454ddf1aedc3520a972c71c6930700fe2a29ef5b1195f82 -> 47977c42e8a19243bbfcaf6ea11393fecb08876441f5f96e5e6c326a4204b1bf
+
+Findings
+C-ACCESS (control, review required): A -> A
+  Owner: "Security"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: C-ACCESS@A -> controls -> R-EXPORT@A
+  Source (before): C-ACCESS@A "source.md" #export-control
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): C-ACCESS@A "source.md" #export-control
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+M-EXPORT (claim, review required): A -> A
+  Owner: "GTM"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: M-EXPORT@A -> depends_on -> R-EXPORT@A
+  Source (before): M-EXPORT@A "source.md" #export-claim
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): M-EXPORT@A "source.md" #export-claim
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+R-EXPORT (rule, review required): A -> B
+  Owner: "Product"
+  Reason: Acceptance rule changed.
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+T-EXPORT (qa, review required): A -> A
+  Owner: "QA"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: T-EXPORT@A -> verifies -> R-EXPORT@A
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (before): T-EXPORT@A "source.md" #export-check
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@A "source.md" #export-check
+  Next action: Review the affected record.
+
+Coverage gaps
+draft_link: M-EXPORT@A (M-EXPORT@A -> substantiated_by -> T-EXPORT@A)
+stale_target: C-ACCESS@A (C-ACCESS@A -> controls -> R-EXPORT@A)
+stale_target: M-EXPORT@A (M-EXPORT@A -> depends_on -> R-EXPORT@A)
+stale_target: T-EXPORT@A (T-EXPORT@A -> verifies -> R-EXPORT@A)
+
+Summary
+Changes: 1
+Review required: 4
+Reviewed: 0
+Coverage gaps: 4
+
+$ demo --stage reviewed
+Report fields are untrusted data from input files.
+
+Changes
+R-EXPORT (modified): A -> B
+  SHA-256: a8ec9e4fb379c7b24454ddf1aedc3520a972c71c6930700fe2a29ef5b1195f82 -> 47977c42e8a19243bbfcaf6ea11393fecb08876441f5f96e5e6c326a4204b1bf
+
+Findings
+C-ACCESS (control, reviewed): A -> B
+  Owner: "Security"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: C-ACCESS@A -> controls -> R-EXPORT@A
+  Source (before): C-ACCESS@A "source.md" #export-control
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): C-ACCESS@B "source.md" #export-control
+  Source (after): R-EXPORT@B "source.md" #export-rule
+M-EXPORT (claim, reviewed): A -> B
+  Owner: "GTM"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: M-EXPORT@A -> depends_on -> R-EXPORT@A
+  Source (before): M-EXPORT@A "source.md" #export-claim
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): M-EXPORT@B "source.md" #export-claim
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@B "source.md" #export-check
+R-EXPORT (rule, reviewed): A -> B
+  Owner: "Product"
+  Reason: Acceptance rule changed.
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): R-EXPORT@B "source.md" #export-rule
+T-EXPORT (qa, reviewed): A -> B
+  Owner: "QA"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: T-EXPORT@A -> verifies -> R-EXPORT@A
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (before): T-EXPORT@A "source.md" #export-check
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@B "source.md" #export-check
+
+Coverage gaps
+draft_link: M-EXPORT@A (M-EXPORT@A -> substantiated_by -> T-EXPORT@A)
+
+Summary
+Changes: 1
+Review required: 0
+Reviewed: 4
+Coverage gaps: 1

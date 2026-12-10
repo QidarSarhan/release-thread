@@ -1,0 +1,7 @@
+from_id,from_revision,relation,to_id,to_revision,state
+C-ACCESS,A,controls,R-EXPORT,A,approved
+M-EXPORT,A,depends_on,R-EXPORT,A,approved
+M-EXPORT,A,substantiated_by,T-EXPORT,A,draft
+R-EXPORT,B,supported_by,E-PILOT,A,approved
+T-DATE,A,verifies,R-DATE,A,approved
+T-EXPORT,A,verifies,R-EXPORT,A,approved

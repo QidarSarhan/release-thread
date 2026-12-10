@@ -1,0 +1,39 @@
+{
+  "name": "release-thread",
+  "version": "0.1.0",
+  "display_name": "Release Thread",
+  "short_description": "Review changes between release snapshots",
+  "default_prompt": "Use $release-thread to run the demo.",
+  "allow_implicit_invocation": false,
+  "keywords": [
+    "release review",
+    "acceptance rules",
+    "traceability",
+    "qa"
+  ],
+  "repo": "QidarSarhan/release-thread",
+  "facts": {
+    "scripts": {
+      "value": 1,
+      "label": "standard-library skill script"
+    }
+  },
+  "pipeline": [
+    {
+      "title": "Validate snapshots",
+      "detail": "Check selected CSV tables and Markdown source digests."
+    },
+    {
+      "title": "Compare release scope",
+      "detail": "Trace approved dependencies for changed rules."
+    },
+    {
+      "title": "Report review state",
+      "detail": "Report findings and coverage gaps using supplied links and human decisions."
+    }
+  ],
+  "limits": [
+    "UNPROVEN: CLI behavior, demo, compatibility, installation and host data handling.",
+    "UNPROVEN: repository coordinates and name clearance."
+  ]
+}

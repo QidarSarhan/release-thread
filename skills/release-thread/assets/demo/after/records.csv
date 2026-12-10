@@ -1,0 +1,8 @@
+id,revision,kind,owner,source_path,anchor,sha256
+C-ACCESS,A,control,Security,source.md,export-control,82b4602f2b0203d4de94d334953ef43161c6505966e8b97aabad0ca1f2060e19
+E-PILOT,A,evidence,Product,source.md,pilot-evidence,f64f649c133a8a949c695a19b742c6dbc2adc258ea7ce14ff2af8f71b9097474
+M-EXPORT,A,claim,GTM,source.md,export-claim,223211abf9e4423324496350b9972843cfb640085f4ace5d580823d11589a538
+R-DATE,A,rule,Product,source.md,date-rule,078aa2aeb7dc2c94737110edc1261ef6925581b107e19676cceabc457bcbf271
+R-EXPORT,B,rule,Product,source.md,export-rule,47977c42e8a19243bbfcaf6ea11393fecb08876441f5f96e5e6c326a4204b1bf
+T-DATE,A,qa,QA,source.md,date-check,4b0659483dfa1e11ff3bbe228dbe73ec101be5c3cca0fd9d819785cb602dd7ab
+T-EXPORT,A,qa,QA,source.md,export-check,9478c1fb8fcdbe5552abcdaa42e4b6edc5e1aab477421c8ba35c34807bd13df8

@@ -1,0 +1,6 @@
+id,revision,reviewer,role,decision,basis_sha256
+C-ACCESS,A,Security reviewer,security,accept,4c4a56900292f3e49c71886f113c14122ba3af1d85c85e47bff94cb9e8f90c80
+M-EXPORT,A,GTM reviewer,gtm,hold,49db0d5fec27ac2514310692484096d6729d02ffd09451f5f9773bbc4ef21910
+R-EXPORT,A,Product reviewer,product,accept,ee089ea8a897b2ab7d4d10151a35d5a779a78817336cb235fcf68d9c7bac8417
+T-DATE,A,QA reviewer,qa,accept,6cf7d8277f52570e93d1d6c7552585c18607a9c708b03d8b9f03a7675f465346
+T-EXPORT,A,QA reviewer,qa,accept,3cd3422e795c86fef7901092113b6f412d00a6bfe9f2bb93575b2a62e27b95c0
