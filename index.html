@@ -5,446 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release Thread — Follow the change</title>
 <meta name="description" content="A local agent skill for product managers and business analysts. Compare release snapshots and see what needs fresh review, who owns it, and why.">
-<link rel="canonical" href="https://qidarsarhan.github.io/release-thread/">
-<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/release-thread/">
-<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/release-thread/ar/">
-<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/release-thread/">
+
+
+
+
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Release Thread — Follow the change">
 <meta property="og:description" content="A local agent skill for product managers and business analysts. Compare release snapshots and see what needs fresh review, who owns it, and why.">
-<meta property="og:url" content="https://qidarsarhan.github.io/release-thread/">
-<meta property="og:image" content="https://qidarsarhan.github.io/release-thread/og.png">
+
+
 <meta property="og:image:alt" content="Release Thread — Follow the change.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="identity.css">
+<link rel="canonical" href="https://qidarsarhan.github.io/release-thread/">
+<meta property="og:url" content="https://qidarsarhan.github.io/release-thread/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/release-thread/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/release-thread/ar/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/release-thread/">
+<meta property="og:image" content="https://qidarsarhan.github.io/release-thread/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/release-thread/social-card.svg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img src="logo.svg" alt="Release Thread" width="360" height="88"></a><div class="links"><a href="#aha">Walkthrough</a><a href="#blue-ocean">Strategy</a><a href="play/index.html">Arcade</a><a href="ar/index.html" hreflang="ar" lang="ar">العربية</a></div></nav></header><main id="main" class="wrap" tabindex="-1"><header class="hero"><div><p class="eyebrow">Synthetic walkthrough · expected output</p><h1>See what a release change reopens.</h1><p class="lead">Compare two release snapshots. Trace a changed rule to its owners, tests, controls and launch claims.</p><ol class="spine"><li><bdi dir="ltr">R-EXPORT@A</bdi> · Workspace members</li><li><bdi dir="ltr">R-EXPORT@B</bdi> · Export restricted to admins</li><li>QA · Recheck admin access and member denial</li><li>Security · Recheck the role control</li><li>Launch · Hold the member-export claim</li></ol><a class="button primary" href="#aha">Trace the CSV rule</a></div><figure class="scene"><svg viewBox="0 0 576 312" aria-hidden="true" focusable="false">
+<path d="M24 62h180v21h15v128H24ZM368 106h184v147H354V127h14Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g fill="var(--ink)" font-family="var(--data)" font-size="25"><text x="47" y="112">A</text><text x="500" y="225">B</text></g><g fill="var(--paper)" stroke="var(--primary)" stroke-width="4"><path d="M164 136h22v22h-22Zm238 61h22v22h-22Z"/></g><path class="seam" pathLength="1" d="M186 147h65v32h70v29h81" fill="none" stroke="var(--primary)" stroke-width="7"/><g class="finish" fill="none" stroke="var(--accent)" stroke-width="4"><path d="M251 147v-31h34m11 0h15M282 179v65h30m17-65v-30h49"/><path d="M306 111h10v10h-10Zm1 128h10v10h-10Zm68-95h10v10h-10Z" fill="var(--paper)"/></g>
+</svg><figcaption>A seam links revision A to revision B. The open stitch marks a coverage gap.</figcaption><button class="replay" type="button" hidden>Replay illustration</button></figure></header><section id="aha" aria-labelledby="aha-title"><p class="eyebrow">Synthetic walkthrough · expected output</p><h2 id="aha-title">Who needs to look again?</h2><p>Compare the changed rule, the affected records and the human-reviewed snapshot. The unrelated date-format check stays outside the findings.</p><div class="button-row" id="release-controls" hidden><button type="button" class="primary" data-stage="0">Show affected records</button><button type="button" data-stage="1">Reviewed</button></div><p id="demo-status" role="status"></p><div id="release-results"><div class="demo-result"><p>Review required. The changed rule and its approved dependencies bring four records into review.</p><ul><li>Product · <bdi dir="ltr">R-EXPORT@B</bdi> · Confirm the revised acceptance rule.</li><li>QA · <bdi dir="ltr">T-EXPORT@A</bdi> → verifies → <bdi dir="ltr">R-EXPORT@A</bdi> · Recheck admin export and member denial.</li><li>Security · <bdi dir="ltr">C-ACCESS@A</bdi> → controls → <bdi dir="ltr">R-EXPORT@A</bdi> · Reconfirm the role control.</li><li>GTM · <bdi dir="ltr">M-EXPORT@A</bdi> → depends_on → <bdi dir="ltr">R-EXPORT@A</bdi> · Hold the old member-export claim.</li><li>Coverage · Three stale approved targets and one draft substantiation link. The unrelated date-format check is outside the findings.</li></ul></div><div class="demo-result"><p>Reviewed. The updated snapshot records fresh decisions and QA evidence.</p><ul><li>Product · <bdi dir="ltr">R-EXPORT@B</bdi> · Decision recorded for the rule restricting export to admins.</li><li>QA · <bdi dir="ltr">T-EXPORT@B</bdi> · Synthetic outcomes for admin export and member denial.</li><li>Security · <bdi dir="ltr">C-ACCESS@B</bdi> · Role-control decision recorded.</li><li>GTM · <bdi dir="ltr">M-EXPORT@B</bdi> · Claim narrowed to admins.</li><li>Coverage · The historical draft substantiation link remains visible.</li></ul></div></div><details><summary>Follow the held claim</summary><div class="evidence-pair"><div><strong><bdi dir="ltr">R-EXPORT@A</bdi> · Members</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>The old member-export claim points to revision A.</p></div><div><strong><bdi dir="ltr">R-EXPORT@B</bdi> · Export restricted to admins</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>In the reviewed snapshot, QA records both role checks and GTM narrows the claim.</p></div></div><p class="gap">The historical draft substantiation link stays visible as a coverage gap.</p></details></section><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">Role-based recheck checklist</h2><fieldset><legend>Review steps</legend><label class="check-row"><input type="checkbox"><span>Product: confirm the revised rule.</span></label><label class="check-row"><input type="checkbox"><span>QA: recheck admin access and member denial.</span></label><label class="check-row"><input type="checkbox"><span>Security: revisit the role control.</span></label><label class="check-row"><input type="checkbox"><span>GTM: hold or narrow the launch claim and record the gap.</span></label></fieldset><div id="card-tools" hidden><h3>Practice sample</h3><p>Use fictional details. Saving is optional and stays on this device. Clear any field to omit it from the card.</p><div class="practice-fields"><label>Fictional before rule<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Fictional after rule<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Owner action<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>Plain-text card preview<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">Save on this device</button><button type="button" id="delete-card">Delete saved card</button><button type="button" id="export-card">Download text card</button></p><p id="card-status" role="status"></p></div><a class="button" href="walkthrough.html" download>Download offline walkthrough</a></section><section class="v5-panel v5-strategy" id="strategy" aria-labelledby="strategy-title">
+    <h2 id="strategy-title">Know which release decisions to reopen</h2>
+    <div class="v5-grid"><article><h3>Who it’s for</h3><p>Product managers and business analysts on B2B teams coordinating acceptance rules, QA, security controls and launch wording.</p></article><article><h3>The job</h3><p>When an acceptance rule changes, identify which linked checks, controls and claims need another review, who owns them and which source explains the change.</p></article><article><h3>Why now</h3><p>At release review, the changed rule can already be in the current snapshot while tests or draft claims still refer to the old revision. Trace those links before relying on those records.</p></article><article><h3>Alternatives</h3><p>A requirements-management tool or a Markdown-and-spreadsheet workflow can serve as a comparison point. Release Thread compares explicit revisions and approved links in supplied snapshots. Comparative coverage and effort are UNPROVEN.</p></article><article><h3>Scope limits</h3><p>The report follows supplied records and typed links. Reviewers judge evidence and claim wording. The skill reports source pointers, and the CLI has no secret detection or redaction.</p></article></div>
+    <div class="v5-flow"><h3>From changed rule to fresh review</h3><ol><li>Select a local root with relative directories for the baseline and current snapshots.</li><li>Compare rule revisions and trace approved links to affected records.</li><li>Review findings and gaps with their owners, then rerun with a new snapshot containing human decisions.</li></ol></div>
+    <div class="v5-faq"><h3>Common questions</h3><details><summary>Does a reviewed record close every coverage gap?</summary><p>A historical draft link can still appear after the affected records are reviewed. Inspect the gaps in the report.</p></details><details><summary>Where do I see the evidence?</summary><p>The report cites source paths and anchors. Open the cited excerpt yourself to judge the evidence.</p></details></div>
+  </section>
+<aside class="v5-panel" aria-labelledby="chain-title"><h2 id="chain-title">Workflow with MirroredRelease</h2><p>Stage the Release Thread review report alongside the release notes. MirroredRelease checks that both staged copies carry the same report. <a href="#report-handoff">See the report handoff</a></p></aside>
+<section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="blue-ocean-title">
 <style>
-:root { color-scheme:light; --linen:#F7F1EE; --cloth:#EBD8D4; --ink:#2B2024; --muted:#634B53; --thread:#86243E; --cream:#FFF8F4; --rule:#96727D; --sans:system-ui,sans-serif; --display:Georgia,serif; }
-:root[dir="rtl"] { --sans:Tahoma,"Segoe UI",sans-serif; --display:var(--sans); }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--linen); color:var(--ink); font:1rem/1.65 var(--sans); }
-[hidden] { display:none !important; }
-a { color:var(--thread); text-underline-offset:.23em; }
-a:hover { text-decoration-thickness:.15em; }
-:focus-visible { outline:2px solid var(--thread); outline-offset:4px; }
-.wrap { width:min(calc(100% - 2.5rem), 74rem); margin-inline:auto; }
-.skip { position:absolute; z-index:2; inset-inline-start:1rem; inset-block-start:.5rem; transform:translateY(-200%); padding:.5rem; background:var(--cream); }
-.skip:focus { transform:none; }
-.mast { border-block-end:1px solid var(--rule); }
-.mast nav,.brand,.links,.actions,.footer-inner { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.4rem; }
-.mast nav,.footer-inner { justify-content:space-between; padding-block:.85rem; }
-.brand { gap:.6rem; color:var(--ink); font-weight:750; text-decoration:none; }
-.links { font-size:.9rem; }
-.links a,.brand { min-block-size:2rem; display:inline-flex; align-items:center; }
-h1,h2,h3,p,figure { margin:0; }
-.hero { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, .85fr); align-items:center; gap:clamp(1.5rem,6vw,6rem); padding-block:clamp(2.5rem,6vw,5.5rem); }
-.eyebrow { font-size:.78rem; font-weight:750; text-transform:uppercase; letter-spacing:.12em; color:var(--thread); }
-h1,h2 { font-family:var(--display); font-weight:400; line-height:1.04; }
-h1 { font-size:clamp(3.2rem,7.3vw,7.1rem); letter-spacing:-.058em; margin-block:.25em .22em; }
-h1 span { display:block; color:var(--thread); }
-h2 { font-size:clamp(2.05rem,4.5vw,3.6rem); letter-spacing:-.035em; }
-[dir="rtl"] :is(h1,h2,.eyebrow) { letter-spacing:normal; }
-[dir="rtl"] :is(h1,h2) { font-weight:700; line-height:1.22; }
-[dir="rtl"] h1 { font-size:clamp(2.6rem,6vw,5.3rem); }
-.lead { max-inline-size:47ch; font-size:clamp(1.04rem,2vw,1.25rem); color:var(--muted); }
-.actions { margin-block-start:1.5rem; }
-.button { display:inline-block; padding:.68rem 1.1rem; background:var(--thread); color:var(--cream); font-weight:700; text-decoration:none; }
-.button:hover { text-decoration:underline; }
-.swatch { position:relative; background:var(--cloth); padding:.65rem; border:1px solid var(--rule); }
-.swatch svg { display:block; width:100%; height:auto; max-height:25rem; }
-[dir="rtl"] .swatch svg { transform:scaleX(-1); }
-.pulled { stroke-dasharray:100; animation:pull 1.35s cubic-bezier(.2,.75,.3,1) both; }
-@keyframes pull { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
-.demo { background:var(--cloth); border-block:1px solid var(--rule); padding:clamp(1rem,4vw,3rem); }
-.demo h2 { margin-block:.15em .3em; }
-.demo-intro { max-inline-size:68ch; color:var(--muted); }
-.rule-change { display:grid; grid-template-columns:1fr 1fr; margin-block:1.45rem 1.2rem; border:1px solid var(--rule); background:var(--cream); }
-.rule-change div { padding:.8rem 1rem; }
-.rule-change div + div { border-inline-start:1px dashed var(--rule); }
-.rule-change strong { display:block; }
-.meta { color:var(--muted); font-size:.87rem; }
-.trace { border-inline-start:3px solid var(--thread); margin-inline-start:.45rem; }
-.trace details { position:relative; }
-.trace details::before { content:""; position:absolute; inset-inline-start:0; inset-block-start:1.5rem; inline-size:.95rem; border-block-start:3px solid var(--thread); pointer-events:none; }
-.trace details[open]::before { animation:stitch .35s ease-out both; }
-@keyframes stitch { from { inline-size:0; } to { inline-size:.95rem; } }
-summary { cursor:pointer; }
-.trace summary { padding:.65rem 0 .65rem 1.55rem; padding-inline:1.55rem 0; min-block-size:3rem; }
-.trace strong { margin-inline-end:.65rem; }
-.trace .finding { margin-inline:1.55rem 0; padding:.75rem 1rem; background:var(--cream); border-inline-start:1px dashed var(--rule); }
-.finding p + p { margin-block-start:.35rem; }
-code { font-family:ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
-.outside { color:var(--muted); margin-block:1.2rem 0; padding-block:1rem; border-block:1px dashed var(--rule); }
-.after { margin-block-start:.75rem; }
-.after summary { font-weight:750; padding-block:.45rem; }
-.after p + p { margin-block-start:.4rem; }
-.guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:1rem 3rem; padding-block:clamp(2rem,5vw,4rem); }
-.guide + .guide { border-block-start:1px dashed var(--rule); }
-.guide p + p { margin-block-start:.75rem; }
-.workflow { padding-inline-start:1.35rem; margin:0; }
-.workflow li + li { margin-block-start:.65rem; }
-.prompt { display:block; width:fit-content; margin-block:.7rem; padding:.6rem .8rem; color:var(--thread); border:1px solid var(--rule); background:var(--cream); }
-.native-footer { border-block-start:1px solid var(--rule); color:var(--muted); font-size:.9rem; }
-@media (max-width:44rem) {
-  .hero,.guide { grid-template-columns:1fr; }
-  .swatch { max-inline-size:28rem; width:100%; }
-  .swatch svg { max-height:15rem; }
-}
-@media (max-width:26rem) {
-  .wrap { width:calc(100% - 1.5rem); }
-  .rule-change { grid-template-columns:1fr; }
-  .rule-change div + div { border-inline-start:0; border-block-start:1px dashed var(--rule); }
-}
-@media (prefers-reduced-motion:reduce) {
-  .pulled,.trace details[open]::before { animation:none; }
-}
+#blue-ocean { color:var(--blue-ocean-text,inherit); padding-block:clamp(1.5rem,4vw,3rem); text-align:start; }
+#blue-ocean :where(h2,h3,h4,p,figure,dl) { margin-block:0 .75rem; }
+#blue-ocean :where(h3) { margin-block-start:1.5rem; }
+#blue-ocean .bo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.75rem; }
+#blue-ocean .bo-card { border:1px solid var(--blue-ocean-border,currentColor); border-radius:var(--radius-feature); padding:1rem; }
+#blue-ocean ul { margin-block:0; padding-inline-start:1.25rem; }
+#blue-ocean li + li { margin-block-start:.4rem; }
+#blue-ocean .bo-chart { display:block; inline-size:min(100%,44rem); block-size:auto; margin-inline:auto; }
+#blue-ocean .bo-gridline { stroke:currentColor; opacity:.25; }
+#blue-ocean .bo-series { fill:none; stroke:currentColor; stroke-width:2; }
+#blue-ocean .bo-s0 { stroke-width:3; }
+#blue-ocean .bo-s1 { stroke-dasharray:8 4; }
+#blue-ocean .bo-s2 { stroke-dasharray:2 4; }
+#blue-ocean .bo-s3 { stroke-dasharray:10 4 2 4; }
+#blue-ocean .bo-key { display:inline-block; inline-size:2rem; block-size:.7rem; vertical-align:middle; margin-inline-end:.3rem; overflow:visible; }
+#blue-ocean .bo-table { overflow-x:auto; }
+#blue-ocean table { inline-size:100%; border-collapse:collapse; font-size:.95em; }
+#blue-ocean :where(th,td) { text-align:start; padding:.5rem; border-block-end:1px solid var(--blue-ocean-border,currentColor); }
+#blue-ocean caption { text-align:start; padding-block:.5rem; }
+#blue-ocean dt { font-weight:700; }
+#blue-ocean dd { margin:0 0 .5rem; }
+#blue-ocean .bo-accent { box-shadow:inset 0 -2px var(--accent,currentColor); }
 </style>
-<style data-community-style>
-:root {
-      --c1: #38bdf8; /* Primary brand accent (Sky 400 - contrast ~11:1 on #0b0f17) */
-      --c2: #34d399; /* Secondary brand accent (Emerald 400 - contrast ~11.2:1 on #0b0f17) */
-      --bg: #0b0f17; /* Required dark background */
-      --surface: #121824; /* Elevated card surface */
-      --surface-hover: #192233; /* Surface hover background */
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc; /* Luminance 0.95 - contrast > 18:1 on #0b0f17 */
-      --text-secondary: #e2e8f0; /* Contrast > 14:1 on #0b0f17 */
-      --text-muted: #94a3b8; /* Contrast > 6.5:1 on #0b0f17 and > 5.5:1 on card */
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.3);
-      --warning-text: #fcd34d; /* Contrast > 13:1 on #0b0f17 and warning bg */
-      --focus-ring: #34d399;
-      --radius-lg: 1rem;
-      --radius-md: 0.625rem;
-      --radius-sm: 0.375rem;
-    }
+<h2 id="blue-ocean-title"><span class="bo-accent">Evidence Gates for AI-assisted work</span></h2>
+<p>Before a release goes out, Release Thread compares two local snapshots and shows which QA checks, security controls and customer-facing claims need a fresh human decision. The report includes source anchors, SHA-256 digests for changed records and gaps in the supplied links.</p>
+<h3>Four Actions</h3>
+<div class="bo-grid">
+  <div class="bo-card"><h4>Eliminate</h4><ul><li>Use local snapshots directly for the review.</li><li>Keep automatic approval out of the workflow and rerun with human decisions.</li></ul></div>
+  <div class="bo-card"><h4>Reduce</h4><ul><li>Narrow review to affected records and flagged coverage gaps.</li><li>Use source paths and anchors to locate supporting records.</li></ul></div>
+  <div class="bo-card"><h4>Raise</h4><ul><li>Show owners and coverage gaps alongside findings.</li><li>Keep the previous and current rule revisions available as references.</li></ul></div>
+  <div class="bo-card"><h4>Create</h4><ul><li>Trace a draft launch claim back to the rule revision it depends on.</li><li>Collect QA, security and claim findings in one change report.</li></ul></div>
+</div>
+<h3>Strategy Canvas</h3>
+<figure>
+  <figcaption>Scores are the team’s judgment (UNPROVEN) about workflow emphasis. 1 = low, 2 = medium, 3 = high. Gaps mean the sources do not support a rating.</figcaption>
+  <svg class="bo-chart" viewBox="0 0 650 205" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g fill="currentColor" text-anchor="middle" font-size="17"><line class="bo-gridline" x1="35" y1="156" x2="615" y2="156"/><text x="19" y="161">1</text><line class="bo-gridline" x1="35" y1="96" x2="615" y2="96"/><text x="19" y="101">2</text><line class="bo-gridline" x1="35" y1="36" x2="615" y2="36"/><text x="19" y="41">3</text><text x="50" y="191">1</text><text x="187.5" y="191">2</text><text x="325" y="191">3</text><text x="462.5" y="191">4</text><text x="600" y="191">5</text><line class="bo-series bo-s0" x1="43" y1="156" x2="180.5" y2="156"/><circle cx="43" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="180.5" y1="156" x2="318" y2="36"/><circle cx="180.5" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="318" y1="36" x2="455.5" y2="36"/><circle cx="318" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="455.5" y1="36" x2="593" y2="36"/><circle cx="455.5" cy="36" r="4" fill="currentColor"/><circle cx="593" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s1" x1="50" y1="36" x2="187.5" y2="36"/><rect x="45" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="182.5" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M332 29l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  </svg>
+  <div class="bo-table" tabindex="0" role="region" aria-labelledby="blue-ocean-scores">
+    <table>
+      <caption id="blue-ocean-scores">Canvas scores by factor</caption>
+      <thead><tr><th scope="col">Competing factor</th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s0" x1="0" y1="6" x2="32" y2="6"/><circle cx="16" cy="6" r="4" fill="currentColor"/></svg><bdi>Release Thread</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s1" x1="0" y1="6" x2="32" y2="6"/><rect x="11" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Productboard Spark</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s2" x1="0" y1="6" x2="32" y2="6"/><path d="M16 -1l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Jama Connect</bdi></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Roadmap and portfolio views</th><td>1</td><td>3</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">2. Feedback synthesis and specs</th><td>1</td><td>3</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">3. Requirements-to-tests review</th><td>3</td><td>UNPROVEN</td><td>3</td></tr>
+        <tr><th scope="row">4. Local snapshot review</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">5. Review across tests, controls and claims</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h3>Three strategy tests</h3>
+<dl>
+  <dt>Focus</dt><dd>Review a changed release against two snapshots.</dd>
+  <dt>Divergence</dt><dd>Follow the same change from tests and controls through to customer-facing claims.</dd>
+  <dt>Compelling tagline</dt><dd>See what a scope change puts back up for review.</dd>
+</dl>
+<h3 id="report-handoff">Report handoff to MirroredRelease</h3>
+<p>Save the Release Thread review output as a file and place it at the same relative path in both staged release directories. MirroredRelease compares paths, sizes, SHA-256 digests and POSIX permission bits. The release team still reviews the findings and coverage gaps.</p>
+<h3>Who is not served</h3>
+<p>Teams seeking portfolio roadmaps, automatic release approval or coverage beyond the supplied snapshots and modeled links.</p>
+</section>
 
-    /* ------------------------------------------------------------
-       Community Section (Logical CSS Properties for LTR & RTL)
-       ------------------------------------------------------------ */
-    #community {
-      inline-size: 100%;
-      max-inline-size: 1100px;
-      margin-inline: auto;
-      padding-block: 2rem;
-    }
-
-    .community-header {
-      text-align: center;
-      margin-block-end: 2.75rem;
-      max-inline-size: 680px;
-      margin-inline: auto;
-    }
-
-    .community-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-block-end: 0.875rem;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .community-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin-block-end: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .community-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Two cards side by side, stacked on narrow screens (< 768px) */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
-    }
-
-    .community-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-    }
-
-    .community-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-    }
-
-    .card-head {
-      margin-block-end: 1.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card-icon {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border-radius: var(--radius-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.contribute {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .card-icon.support {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--c2);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .card-icon svg {
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-    }
-
-    .card-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Links List */
-    .community-links {
-      list-style: none; padding: 0; margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    /* Interactive Link Target: 44px minimum touch target size */
-    .community-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-block-size: 44px;
-      min-inline-size: 44px;
-      padding-block: 0.625rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .community-link-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* Visible Focus Rings */
-    .community-link-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .link-inner-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .link-symbol {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      color: var(--c1);
-    }
-
-    .community-card:nth-child(2) .link-symbol {
-      color: var(--c2);
-    }
-
-    .link-text {
-      color: inherit;
-    }
-
-    .link-badge {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-inline-start: auto;
-      padding-inline: 0.5rem;
-      padding-block: 0.125rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .link-chevron {
-      inline-size: 1rem;
-      block-size: 1rem;
-      flex-shrink: 0;
-      opacity: 0.6;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .community-link-btn:hover .link-chevron {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    [dir="rtl"] .community-link-btn:hover .link-chevron {
-      transform: translate(-2px, -2px) scaleX(-1);
-    }
-
-    [dir="rtl"] .link-chevron {
-      transform: scaleX(-1);
-    }
-
-    /* Crypto Security Warning Box */
-    .crypto-notice {
-      margin-block-start: 1.25rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      color: var(--warning-text);
-      font-size: 0.8125rem;
-      line-height: 1.45;
-    }
-
-    .crypto-notice svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      flex-shrink: 0;
-      margin-block-start: 0.125rem;
-    }
-
-    .crypto-notice strong {
-      font-weight: 700;
-    }
-
-    /* ------------------------------------------------------------
-       Hideable Links via data-empty Attribute
-       Documentation: Adding 'data-empty' or 'data-empty="true"'
-       to an <a> element or its containing <li> hides the link
-       when its placeholder value is unconfigured or empty.
-       ------------------------------------------------------------ */
-    [data-empty],
-    [data-empty="true"],
-    li:has(> [data-empty]),
-    li:has(> [data-empty="true"]) {
-      display: none !important;
-    }
-
-    /* ------------------------------------------------------------
-       Accessibility: prefers-reduced-motion
-       ------------------------------------------------------------ */
-    @media (prefers-reduced-motion: reduce) {
-      }
-</style>
-<style data-mk-mission-style>
-section.mk-mission{inline-size:min(72rem,calc(100% - 3rem));margin:4rem auto 0;padding:2.5rem 0 0;border-block-start:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.mk-mission .mk-m-tag{font-family:inherit;margin:0 0 1.2rem;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;font-weight:800}
-.mk-mission .mk-m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
-.mk-mission h2{font-family:inherit;font-weight:700;margin:0 0 .4rem;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
-.mk-mission:lang(ar) h2{letter-spacing:0;text-transform:none;font-size:.9rem}
-.mk-mission p{margin:0;line-height:1.6;opacity:.88}
-.mk-mission .mk-m-vals{margin-block-start:1.5rem;opacity:.7;font-size:.9rem}
-</style>
-<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
-.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
-html[dir=rtl] .mk-progress{transform-origin:100% 50%}
-.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
-.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
-.mk-hero{position:relative;isolation:isolate}
-.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
-.mk-rv.mk-in{opacity:1;transform:none}
-.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
-.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
-@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
-.mk-shine{position:relative;overflow:hidden}
-.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
-.mk-shine:hover::after{inset-inline-start:120%}
-@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
-</style>
-<!--mkf--><link rel="stylesheet" href="mkf/features.css"><script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('mkf-tw')}catch(e){}</script><!--/mkf--></head>
-<body id="top" data-repo-owner="QidarSarhan">
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top"><img src="logo.svg" width="30" height="30" alt=""><bdi lang="en">Release Thread</bdi></a>
-    <div class="links"><a href="#demo">Example</a><a href="#limits">Limits</a><a href="ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></div>
-  </nav>
-</header>
-<main id="main" tabindex="-1" class="wrap">
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Local agent skill · <bdi>0.1.0</bdi></p>
-      <h1>Follow the <span>change.</span></h1>
-      <p class="lead">A local agent skill for product managers and business analysts. Compare release snapshots and see what needs fresh review, who owns it, and why.</p>
-      <div class="actions"><a class="button primary" href="#demo">Follow the example</a><a href="#use">Use your snapshots</a></div>
-    </div>
-    <figure class="swatch" aria-hidden="true"><svg viewBox="0 0 420 410" aria-hidden="true" focusable="false"><defs><pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 4h16M4 0v16" stroke="#96727D" stroke-opacity=".4"/><path d="M0 12h16M12 0v16" stroke="#FFF8F4" stroke-opacity=".7"/></pattern></defs><rect width="420" height="410" fill="url(#weave)"/><path d="M95 -8C42 45 216 53 216 102S108 145 108 187 276 217 276 262 176 298 176 343 308 366 307 418" fill="none" stroke="#FFF8F4" stroke-width="13"/><path class="pulled" d="M95 -8C42 45 216 53 216 102S108 145 108 187 276 217 276 262 176 298 176 343 308 366 307 418" pathLength="100" fill="none" stroke="#86243E" stroke-width="7"/></svg></figure>
-  </header>
-  <div class="content">
-    <section id="demo" class="demo" aria-labelledby="demo-title">
+<section id="demo" class="demo" aria-labelledby="demo-title">
       <p class="eyebrow">Synthetic example · expected output</p>
       <h2 id="demo-title">Who can export CSV?</h2>
       <p class="demo-intro">One rule changes. Open each stitch to see who needs to review it or a linked record, and why. CLI execution is UNPROVEN.</p>
       <div class="rule-change">
         <div><p class="meta">Before · <bdi><code>R-EXPORT@A</code></bdi></p><strong>Workspace members</strong></div>
-        <div><p class="meta">After · <bdi><code>R-EXPORT@B</code></bdi></p><strong>Workspace admins only</strong></div>
+        <div><p class="meta">After · <bdi><code>R-EXPORT@B</code></bdi></p><strong>Export restricted to workspace admins</strong></div>
       </div>
       <div class="trace">
         <details>
           <summary><strong>Product</strong> <bdi><code>R-EXPORT@B</code></bdi></summary>
           <div class="finding">
-            <p>Review the revised acceptance rule. CSV export changes from all workspace members to workspace admins only.</p>
+            <p>Review the revised acceptance rule. CSV export was available to all workspace members and is now restricted to workspace admins.</p>
             
             <p class="meta">Source anchor <bdi dir="ltr"><code>source.md #export-rule</code></bdi></p>
           </div>
@@ -480,8 +159,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
         <p>The reviewed fixture narrows the claim to admins, records synthetic QA outcomes for both roles, and includes fresh Product, Security, and GTM decisions.</p>
         <p class="meta">Four findings are marked reviewed. The historical draft link remains a coverage gap.</p>
       </details>
-    </section>
-    <section id="use" class="guide">
+    </section><section id="use" class="guide">
       <h2>Use your snapshots</h2>
       <div>
         <p>Ask the skill explicitly and supply a local root and the relative directories for the baseline and current snapshots.</p>
@@ -492,438 +170,121 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
           <li>Review findings and coverage gaps with their owners and source anchors. Rerun with a new snapshot containing human decisions.</li>
         </ol>
       </div>
-    </section>
-    <section id="limits" class="guide">
+    </section><section id="limits" class="guide">
       <h2>What’s still unproven</h2>
       <div>
-        <p><bdi>UNPROVEN</bdi> · CLI and runtime behavior, demo outcomes and timing, compatibility, packaging, CI, installation, host data handling, and name clearance.</p>
+        <p><bdi>Apache-2.0</bdi> license · QidarSarhan/release-thread · v0.1.0. The repository configures CLI and package checks in CI. Host behavior and timing require local verification.</p>
+        
         <p>The skill reports source paths and anchors and leaves opening the cited excerpts to the reviewer.</p>
       </div>
-    </section>
-<section id="community" aria-labelledby="community-heading">
-    <div class="community-header">
-      <span class="community-kicker">Get Involved</span>
-      <h2 id="community-heading" class="community-title">Join Our Community</h2>
-      <p class="community-subtitle">Whether you are submitting pull requests, or helping others debug, your participation powers this project.</p>
-    </div>
-
-    <div class="community-grid">
-      <!-- Card 1: Contribute -->
-      <article class="community-card" aria-labelledby="contribute-title">
-        <div class="card-head">
-          <div class="card-title-row">
-            <div class="card-icon contribute" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="18" r="3"></circle>
-                <circle cx="6" cy="6" r="3"></circle>
-                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
-                <line x1="6" y1="9" x2="6" y2="21"></line>
-              </svg>
-            </div>
-            <h3 id="contribute-title" class="card-title">Contribute</h3>
-          </div>
-          <p class="card-summary">Help shape the codebase, report defects, join technical architectural discussions, or claim your first open issue.</p>
-        </div>
-
-        <ul class="community-links">
-          <li>
-            <a class="community-link-btn" href="https://github.com/QidarSarhan/release-thread/issues">
-              <span class="link-inner-left">
-                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-                <span class="link-text">Issues</span>
-              </span>
-              <span class="link-badge">Bug tracker</span>
-              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="community-link-btn" href="https://github.com/QidarSarhan/release-thread/discussions">
-              <span class="link-inner-left">
-                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <span class="link-text">Discussions</span>
-              </span>
-              <span class="link-badge">Forum</span>
-              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="community-link-btn" href="https://github.com/QidarSarhan/release-thread/releases">
-              <span class="link-inner-left">
-                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                </svg>
-                <span class="link-text">Releases</span>
-              </span>
-              <span class="link-badge">Changelog</span>
-              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="community-link-btn" href="https://github.com/QidarSarhan/release-thread/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">
-              <span class="link-inner-left">
-                <svg class="link-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-                <span class="link-text">Good first issues</span>
-              </span>
-              <span class="link-badge">Starter tasks</span>
-              <svg class="link-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </article>
-
-      <!-- Card 2: Support -->
-      </div>
-  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
-</div>
-</main>
-<section class="mk-mission" data-mk-mission aria-label="Mission">
-<p class="mk-m-tag">Review changes between release snapshots</p>
-<div class="mk-m-grid"><div><h2>Mission</h2><p>Release Thread v0.1.0 compares release snapshots and identifies records for human review.</p></div><div><h2>Vision</h2><p>Report findings and coverage gaps using supplied links and human decisions.</p></div></div>
-<p class="mk-m-vals">UNPROVEN: CLI behavior, demo, compatibility, installation and host data handling. UNPROVEN: repository coordinates and name clearance.</p>
-</section>
-<aside style="max-width:60rem;margin:2rem auto;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.75rem" data-play><strong>Review changes between release snapshots</strong> · <a href="#demo">Synthetic demo</a>. CLI execution is UNPROVEN.</aside>
-<footer class="native-footer"><div class="wrap footer-inner"><span><bdi lang="en">Release Thread</bdi> · <bdi>0.1.0</bdi></span><a href="#top">Back to top</a></div></footer>
-<script data-mk>window.__MK={"scene": "none", "float": "", "c1": "#86243E", "c2": "#F7F1EE", "ok": "#634B53", "cx": 0.8, "cy": 0.4, "size": 0.6, "alpha": 0.38};
-if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
-/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
-(function () {
-  'use strict';
-  var C = window.__MK || {};
-  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
-  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
-  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  var RM = !!(motionPreference && motionPreference.matches);
-  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
-  var doc = document, root = doc.documentElement;
-  var motionCallbacks = [];
-  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
-  function updateMotionPreference(event) {
-    RM = event.matches;
-    motionCallbacks.forEach(function (callback) { callback(); });
+    </section><section id="play"><h2>The Open Seam</h2><p>Pick the links that need review in three fictional changes. Untimed practice is available.</p><a class="button" href="play/index.html">Open the game</a></section></main><footer class="mk-footer wrap"><p>OmniMesh · Verifiable evidence gates for AI-assisted engineering</p><p><a href="license.txt">Apache-2.0 license</a> · QidarSarhan/release-thread · v0.1.0 · <a href="ar/index.html" hreflang="ar">العربية</a></p></footer>
+<!-- Launch coordinates
+https://github.com/QidarSarhan/release-thread
+https://github.com/QidarSarhan/release-thread/issues
+https://github.com/QidarSarhan/release-thread/discussions
+https://github.com/QidarSarhan/release-thread/releases
+--><script>(function runScene() {
+  const scene = document.querySelector('.scene');
+  if (!scene || !('IntersectionObserver' in window)) return;
+  const replay = scene.querySelector('.replay');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let started = false;
+  function sync() {
+    scene.classList.toggle('in-view', visible && !document.hidden);
+    replay.hidden = motion.matches;
+    if (motion.matches) scene.classList.remove('playing');
+    else if (visible && !document.hidden && !started) {
+      started = true;
+      scene.classList.add('playing');
+    }
   }
-  if (motionPreference) {
-    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
-    else motionPreference.addListener(updateMotionPreference);
-  }
-  root.style.setProperty('--mk-c1', C.c1);
-  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
-
-  function findHero() {
-    var h = doc.querySelector('h1'); if (!h) return null;
-    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
-    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
-      if (e.getBoundingClientRect().height <= lim) best = e; else break;
-      e = e.parentElement;
-    }
-    return best;
-  }
-  var hero = findHero();
-
-  function initProgress() {
-    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
-    doc.body.appendChild(bar);
-    var tick = false;
-    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
-    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
-  }
-
-  function initHeroIntro() {
-    if (!hero) return;
-    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
-    var seen = [], i = 0;
-    $$(sel, hero).forEach(function (el) {
-      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
-      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
-    });
-    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
-  }
-
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
-    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
-    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
-    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
-        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) {
-      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
-      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
-      el.classList.add('mk-rv');
-      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
-      io.observe(el);
-    });
-    if (!FINE) return;
-    $$('.mk-tilt').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        if (RM) return;
-        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
-    motionCallbacks.push(function () {
-      if (!RM) return;
-      $$('.mk-tilt').forEach(function (el) {
-        el.style.removeProperty('--rx');
-        el.style.removeProperty('--ry');
-      });
-    });
-  }
-
-  function initCounters() {
-    if (!('IntersectionObserver' in window)) return;
-    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
-      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
-        leaves.splice(leaves.indexOf(en.target), 1);
-        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
-        el.setAttribute('aria-label', String(n));
-        (function step(now) {
-          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(n * v));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    function applyMotionPreference() {
-      if (RM) io.disconnect();
-      else leaves.forEach(function (el) { io.observe(el); });
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
-  var B = {};
-  B.shield = function () {
-    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
-    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
-    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
-    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
-    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
-    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
-    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
-    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
-    return { n: n, e: e, dn: n.length };
-  };
-  B.arch = function () {
-    var n = [], e = [], R = 1, seg = 16, i;
-    [-.45, .45].forEach(function (z) {
-      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
-      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
-      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
-      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
-    });
-    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
-    var dn = n.length, g = n.length;
-    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
-    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
-    return { n: n, e: e, dn: dn };
-  };
-  B.mask = function () {
-    var P = [], n = [], i, base = [];
-    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
-    n.push([1.25, .1, .4]);
-    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
-  };
-  B.lattice = function () {
-    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
-    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
-      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
-      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
-    }
-    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
-  };
-  B.diff = function () {
-    var P = [], n = [], e = [], i;
-    [-.55, .55].forEach(function (z, pl) {
-      for (i = 0; i < 8; i++) {
-        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
-        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
-      }
-    });
-    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
-    return { n: n, e: e, dn: n.length, polys: P };
-  };
-  B.grid = function () {
-    var n = [], e = [], W = 13, H = 8, x, y;
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
-    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
-  };
-  var CFG = {
-    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
-    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
-    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
-    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
-    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
-    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
-  };
-
-  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
-
-  function initScene() {
-    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
-    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
-    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
-    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
-    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
-    var ctx = canvas.getContext('2d'); if (!ctx) return;
-    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
-    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
-    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
-    var frameId;
-    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
-      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
-      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
-      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
-    }
-    function pr(v) {
-      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
-      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
-      return [CX + x1 * S * s, CY + y2 * S * s, s];
-    }
-    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
-    function draw(t) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
-      if (sc.polys) {
-        sc.polys.forEach(function (p) {
-          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
-          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
-          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
-          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
-          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
-        });
-      }
-      ctx.lineWidth = 1.2;
-      sc.e.forEach(function (ed) {
-        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      var pulse = (t * .32) % 1, dn = sc.dn || 0;
-      for (i = 0; i < dn; i++) {
-        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
-        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
-        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
-        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
-      }
-      if (sc.focus != null) {
-        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
-        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
-      }
-    }
-    function frame(now) {
-      if (RM || stopped) return;
-      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
-      var t = now / 1000;
-      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
-      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
-      if (sc.upd) sc.upd(t);
-      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
-      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
-      draw(t); frameId = requestAnimationFrame(frame);
-    }
-    function staticScene() {
-      if (sc.upd) sc.upd(2.2);
-      ax = cfg.ax; ay = cfg.ay;
-      draw(2.2);
-    }
-    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
-    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
-    function applyMotionPreference() {
-      window.__MKstats.rm = RM;
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        last = 0; slow = 0; mx = .5; my = .5;
-        staticScene();
-      } else if (!stopped) {
-        frameId = requestAnimationFrame(frame);
-      }
-    }
-    size();
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-
-  function initFloat() {
-    if (!C.float) return;
-    var el = doc.querySelector(C.float); if (!el) return;
-    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
-    var frameId;
-    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
-    function loop() {
-      if (RM) return;
-      if (vis && !doc.hidden) {
-        cx += (mx - cx) * .08; cy += (my - cy) * .08;
-        var ry = sgn * cx * -2.2, rx = cy * 1.6;
-        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      }
-      frameId = requestAnimationFrame(loop);
-    }
-    function applyMotionPreference() {
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        mx = 0; my = 0; cx = 0; cy = 0;
-        Object.assign(el.style, originalStyle);
-      } else {
-        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
-        loop();
-      }
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  function boot() {
-    RM = !!(motionPreference && motionPreference.matches);
-    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
-  }
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(scene);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  replay.addEventListener('click', () => {
+    if (motion.matches) return;
+    scene.classList.remove('playing');
+    void scene.offsetWidth;
+    scene.classList.add('playing');
+  });
 })();
-
-</script>
-<!--mkf--><script type="application/json" id="mkf-config">{"product": "Release Thread", "lang": "en", "flavour": "ruler", "repo": "QidarSarhan/release-thread", "stars": 0, "forks": 0, "showCounts": false, "marquee": ["release review", "acceptance rules", "traceability", "qa", "1 standard-library skill script"], "links": {"github": "https://github.com/QidarSarhan/release-thread", "rss": "https://github.com/QidarSarhan/release-thread/releases.atom"}, "typewriter": {"enabled": true, "selector": "h1"}, "labels": {"copy": "Copy", "copied": "Copied", "stars": "stars", "forks": "forks", "rss": "Releases feed", "github": "GitHub"}}</script><script defer src="mkf/features.js"></script><!--/mkf--></body>
-</html>
+(function runWalkthrough(product, ar) {
+  const L=(en,a)=>ar?a:en;
+  const byId=id=>document.getElementById(id);
+  const status=byId('demo-status');
+  const cash=byId('cash-outcome');
+  const release=byId('release-results');
+  if (cash) {
+    cash.hidden=true;
+    byId('ready-note').hidden=false;
+    document.querySelector('.v5-controls').hidden=false;
+    byId('apply').onclick=()=>{
+      cash.hidden=false;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Expected amended closing cash: May USD 6,000, June USD 18,000.','الرصيد المتوقع بعد التعديل: 6,000 دولار في مايو و18,000 دولار في يونيو.');
+    };
+    byId('pending').onclick=()=>{
+      cash.hidden=true;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ وإدراج التحصيل في الأساس قبل عرض النتائج المالية.');
+    };
+  }
+  if (release) {
+    const controls=byId('release-controls');
+    for (const result of release.children) result.hidden=true;
+    controls.hidden=false;
+    controls.onclick=(event)=>{
+      const button=event.target.closest('button[data-stage]');
+      if (!button) return;
+      const stage=Number(button.dataset.stage);
+      Array.from(release.children).forEach((result,i)=>{result.hidden=i!==stage;});
+      controls.querySelectorAll('button').forEach((control)=>control.setAttribute('aria-pressed',String(control===button)));
+      status.textContent=stage ? L('Four records reviewed. One historical coverage gap remains.','رُوجعت أربعة سجلات وبقيت فجوة تاريخية واحدة.') :
+        L('Four records need review. The date-format check is unrelated.','تحتاج أربعة سجلات إلى مراجعة. فحص تنسيق التاريخ غير مرتبط بالتغيير.');
+    };
+  }
+  const section=byId('checklist');
+  const checks=Array.from(section.querySelectorAll('input[type=checkbox]'));
+  const fields=Array.from(section.querySelectorAll('input[type=text]'));
+  const preview=byId('card-preview');
+  const cardStatus=byId('card-status');
+  const key=product+'-review-card-v1';
+  function update() {
+    preview.value=[L('Practice sample','مثال للتدرّب'), ...checks.map(box=>(box.checked?'[x] ':'[ ] ')+box.nextElementSibling.textContent),
+      ...fields.filter(field=>field.value.trim()).map(field=>field.parentElement.firstChild.textContent+' · '+field.value.trim())].join('\n');
+  }
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if (saved && Array.isArray(saved.checks) && Array.isArray(saved.fields)) {
+      checks.forEach((box,i)=>{box.checked=saved.checks[i]===true;});
+      fields.forEach((field,i)=>{field.value=String(saved.fields[i]??'').slice(0,100);});
+    }
+  } catch {}
+  section.addEventListener('input',update);
+  byId('save-card').onclick=()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify({checks:checks.map(box=>box.checked),fields:fields.map(field=>field.value)}));
+      cardStatus.textContent=L('Saved on this device.','حُفظت على هذا الجهاز.');
+    } catch { cardStatus.textContent=L('Saving is unavailable. You can download the text card.','يتعذّر الحفظ. يمكنك تنزيل البطاقة النصية.'); }
+  };
+  byId('delete-card').onclick=()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{box.checked=false;});
+      fields.forEach(field=>{field.value='';});
+      update();
+      cardStatus.textContent=L('Saved card deleted.','حُذفت البطاقة المحفوظة.');
+    } catch { cardStatus.textContent=L('This browser blocked access to saved cards.','حظر المتصفح الوصول إلى البطاقات المحفوظة.'); }
+  };
+  byId('export-card').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=product+'-practice.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  update();
+  byId('card-tools').hidden=false;
+})("releasethread",false);</script></body></html>

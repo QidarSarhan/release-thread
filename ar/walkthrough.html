@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Release Thread · عرض دون اتصال</title><style>:root{--paper:#EEFBFA;--ink:#112D35;--primary:#125469;--accent:#71324E;--success:#286147;--warning:#79510D;--danger:#9C2F44;--radius-sheet:0px;--radius-control:8px;--radius-feature:12px;--shadow-registration:0 2px 0 var(--ink);--shadow-none:none;--space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:28px;--space-xl:48px;--display:'Trebuchet MS', 'Segoe UI', sans-serif;--body:'Segoe UI', system-ui, sans-serif;--data:Consolas, ui-monospace, monospace;--arabic:Tahoma, Arial, sans-serif;--weight-display:700;--weight-body:400;--weight-label:600;--tracking-display:-.015em;--tracking-arabic:normal;--ease-signature:cubic-bezier(.4,0,.2,1);--ease-control:ease-out;--time-response:140ms;--time-signature:1650ms;--time-reduced:0ms;--numerals:lining-nums tabular-nums;--repeat:1;}
+@media(prefers-color-scheme:dark){:root{--paper:#10252D;--ink:#EAFBFA;--primary:#84DDE0;--accent:#F6AACD;--success:#9CE4BE;--warning:#FFD185;--danger:#FFA7B9;}}
+*{box-sizing:border-box} [hidden]{display:none!important} html{color-scheme:light dark} body{margin:0;background:var(--paper);color:var(--ink);font:var(--weight-body) 1rem/1.55 var(--body);overflow-wrap:anywhere}
+html[lang=ar] body{font-family:var(--arabic);letter-spacing:var(--tracking-arabic)} h1,h2,h3{font-family:var(--display);font-weight:var(--weight-display);line-height:1.12;margin-block:.15em .5em} html[lang=ar] :is(h1,h2,h3){font-family:var(--arabic);line-height:1.45;letter-spacing:normal}
+h1{font-size:clamp(2.25rem,6vw,4.5rem);letter-spacing:var(--tracking-display);max-inline-size:16ch} h2{font-size:clamp(1.55rem,3.4vw,2.5rem)} p{max-inline-size:72ch}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} summary,input,select,textarea,button,.button,.mast a{min-block-size:44px} button,a.button,select,input:not([type=checkbox]):not([type=radio]),textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--primary);border-radius:var(--radius-control);padding:.5rem .8rem;max-inline-size:100%}
+button,.button,summary{cursor:pointer} button,.button{display:inline-flex;align-items:center;justify-content:center;font-weight:var(--weight-label)} button:hover,.button:hover{box-shadow:var(--shadow-registration)} .primary,button[type=submit]{background:var(--primary);color:var(--paper)} button:disabled{cursor:default;opacity:1;border-style:dashed} summary{padding-block:.55rem;font-weight:var(--weight-label)} textarea{display:block;inline-size:100%;min-block-size:8rem} label{display:block} input[type=checkbox],input[type=radio]{accent-color:var(--primary);inline-size:1.2rem;block-size:1.2rem;flex:none;margin:0}
+.wrap{inline-size:min(100% - 2rem,70rem);margin-inline:auto} .mast{border-block-end:1px solid var(--primary)} .mast nav,.actions,.links,.button-row{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap} .mast nav{justify-content:space-between;padding-block:.55rem} .mast a{display:inline-flex;align-items:center} .brand img{display:block;width:clamp(10rem,24vw,14rem);height:auto} .skip{position:absolute;inset-inline-start:1rem;inset-block-start:.2rem;transform:translateY(-160%);background:var(--paper);z-index:2;padding:.5rem} .skip:focus{transform:none}
+.hero{padding-block:var(--space-xl);align-items:center} .lead{font-size:clamp(1.05rem,2vw,1.3rem)} .eyebrow,.meta,.v5-kicker{color:var(--primary);font-weight:var(--weight-label)} .scene{margin:0;min-inline-size:0} .scene svg{display:block;inline-size:100%;height:auto} .scene figcaption{padding-block:.7rem} .scene:not(.in-view) svg *{animation-play-state:paused} .scene .replay{margin-block-start:.4rem}
+main>section{margin-block:var(--space-xl);border-block-start:2px solid var(--primary);padding-block-start:var(--space-lg)} .v5-grid,.rule-change,.evidence-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-md)} .v5-grid article,.rule-change>div,.evidence-pair>div,.game-case{border:1px solid var(--primary);border-radius:var(--radius-feature);padding:var(--space-md);min-inline-size:0}
+.v5-demo,.v5-input,.v5-controls,.practice-fields{display:grid;gap:var(--space-sm)} .v5-input,.v5-controls,.practice-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end} .v5-output,.demo-result{min-block-size:8rem;padding:var(--space-md);border-inline-start:3px solid var(--accent)} .trace details,.v5-faq details,main>section details{border-block-end:1px solid var(--primary)} .outside,.gap{border-inline-start:3px dashed var(--accent);padding-inline-start:.75rem} .finding{padding-inline-start:1rem}
+bdi,code,pre,.data,td{font-variant-numeric:var(--numerals)} code,pre,.data{font-family:var(--data)} pre{white-space:pre-wrap;border:1px solid var(--primary);padding:.8rem} table{inline-size:100%;border-collapse:collapse} th,td{text-align:start;padding:.45rem;border-block-end:1px solid var(--primary);vertical-align:top} .table-scroll,.bo-table{overflow-x:auto} .table-scroll:focus-visible,.bo-table:focus-visible{outline-offset:-3px}
+.check-row,.choice{display:flex;align-items:center;gap:.7rem;min-block-size:44px;padding:.35rem .5rem} .practice-fields{margin-block:1rem} .practice-fields input{display:block;inline-size:100%} fieldset{border:1px solid var(--primary);min-inline-size:0;margin-block:1rem} legend{font-weight:var(--weight-label)} .mk-footer{border-block-start:1px solid var(--primary);padding-block:1.4rem;font-size:.88rem} .mk-footer p{margin-block:.35rem} .game-feedback{border-inline-start:3px solid var(--accent);padding-inline-start:1rem} .game-readout{font-family:var(--data);font-variant-numeric:var(--numerals)}
+#blue-ocean{--blue-ocean-text:var(--ink);--blue-ocean-border:var(--primary)} #blue-ocean .bo-s0{stroke:var(--primary)} #blue-ocean .bo-s1{stroke:var(--accent)} #blue-ocean .bo-card{border-radius:var(--radius-feature)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} .replay{display:none!important}}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-lg)} .scene svg{border-block:2px dashed var(--primary)} .spine{list-style:none;padding-inline-start:1rem;border-inline-start:3px solid var(--primary)} .spine li{padding:.32rem .55rem;position:relative} .spine li::before{content:"";position:absolute;inset-inline-start:-1.4rem;inset-block-start:.75rem;width:.55rem;height:.55rem;border:2px solid var(--primary);background:var(--paper)} .spine li:last-child{border-block-start:2px dashed var(--accent)} .trace details:nth-child(even){margin-inline-start:clamp(0rem,5vw,4rem)} .game-case{background:#10252D;color:#EAFBFA;border:2px dashed #F6AACD} .game-case :focus-visible{outline-color:#F6AACD} .game-case fieldset{border-color:#84DDE0} .game-case input{accent-color:#F6AACD} .game-feedback .affected{border-inline-start:3px solid var(--primary)} .game-feedback .unrelated{border-inline-start:3px dotted var(--primary)} .game-feedback li{padding-inline-start:.5rem} .playing .seam{stroke-dasharray:1;animation:sew 880ms var(--ease-signature) 280ms var(--repeat) both} .playing .finish{animation:reveal calc(var(--time-signature) - 1160ms) var(--ease-signature) 1160ms var(--repeat) both} @keyframes sew{from{stroke-dashoffset:1}to{stroke-dashoffset:0}} @media(max-width:44rem){.hero{grid-template-columns:1fr}}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+</style></head><body><main class="wrap"><h1>Release Thread</h1><section id="aha" aria-labelledby="aha-title"><p class="eyebrow">عرض افتراضي · النتائج المتوقعة</p><h2 id="aha-title">من يحتاج إلى إعادة المراجعة؟</h2><p>قارن القاعدة المتغيّرة والسجلات المتأثرة واللقطة التي راجعها المسؤولون. يبقى فحص تنسيق التاريخ خارج النتائج.</p><div class="button-row" id="release-controls" hidden><button type="button" class="primary" data-stage="0">اعرض السجلات المتأثرة</button><button type="button" data-stage="1">بعد المراجعة</button></div><p id="demo-status" role="status"></p><div id="release-results"><div class="demo-result"><p>تلزم المراجعة. يشمل التقرير القاعدة المعدّلة وثلاثة سجلات ترتبط بها عبر روابط معتمدة.</p><ul><li>المنتج · <bdi dir="ltr">R-EXPORT@B</bdi> · راجع قاعدة القبول المعدّلة.</li><li>ضمان الجودة · <bdi dir="ltr">T-EXPORT@A</bdi> · أعد اختبار السماح للمشرف بالتصدير ورفض طلب العضو غير المشرف.</li><li>الأمن · <bdi dir="ltr">C-ACCESS@A</bdi> · أعد التحقق من ضابط الصلاحيات المرتبط بالمراجعة A.</li><li>التسويق · <bdi dir="ltr">M-EXPORT@A</bdi> · علّق استخدام العبارة القديمة التي تعِد جميع الأعضاء بإمكانية التصدير.</li><li>التغطية · ثلاث وجهات قديمة لروابط معتمدة ورابط مسوّدة لإسناد الادّعاء. فحص تنسيق التاريخ خارج نطاق النتائج.</li></ul></div><div class="demo-result"><p>تمّت المراجعة. تسجّل اللقطة المحدّثة قرارات جديدة وأدلّة اختبار.</p><ul><li>المنتج · <bdi dir="ltr">R-EXPORT@B</bdi> · سُجّل القرار بشأن قصر التصدير على المشرفين.</li><li>ضمان الجودة · <bdi dir="ltr">T-EXPORT@B</bdi> · نتائج اصطناعية لاختبار السماح للمشرف ورفض طلب العضو.</li><li>الأمن · <bdi dir="ltr">C-ACCESS@B</bdi> · سُجّل القرار بشأن ضابط الصلاحيات.</li><li>التسويق · <bdi dir="ltr">M-EXPORT@B</bdi> · حُصرت العبارة التسويقية في المشرفين.</li><li>التغطية · يظل رابط المسوّدة التاريخي ظاهرًا.</li></ul></div></div><details><summary>تتبّع الادعاء المعلّق</summary><div class="evidence-pair"><div><strong><bdi dir="ltr">R-EXPORT@A</bdi> · الأعضاء</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>يشير ادعاء تصدير الأعضاء القديم إلى المراجعة A.</p></div><div><strong><bdi dir="ltr">R-EXPORT@B</bdi> · التصدير محصور بالمشرفين</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>في اللقطة المراجَعة، يسجّل فريق الاختبار نتيجتي التحقق ويضيّق فريق الإطلاق نطاق الادعاء.</p></div></div><p class="gap">يبقى رابط الاستدلال في المسودة القديمة ظاهرًا بوصفه فجوة في التغطية.</p></details></section><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">قائمة إعادة التحقق حسب الدور</h2><fieldset><legend>خطوات المراجعة</legend><label class="check-row"><input type="checkbox"><span>المنتج: أكّد القاعدة المعدّلة.</span></label><label class="check-row"><input type="checkbox"><span>الاختبار: أعد التحقق من السماح للمسؤولين ومنع الأعضاء.</span></label><label class="check-row"><input type="checkbox"><span>الأمن: أعد مراجعة ضابط الأدوار.</span></label><label class="check-row"><input type="checkbox"><span>الإطلاق: علّق الادعاء أو ضيّق نطاقه وسجّل الفجوة.</span></label></fieldset><div id="card-tools" hidden><h3>مثال للتدرّب</h3><p>استخدم بيانات افتراضية. الحفظ اختياري ويقتصر على هذا الجهاز. امسح أي حقل لحذفه من البطاقة.</p><div class="practice-fields"><label>القاعدة الافتراضية قبل التغيير<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>القاعدة الافتراضية بعد التغيير<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>إجراء المسؤول<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>معاينة البطاقة النصية<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">احفظ على هذا الجهاز</button><button type="button" id="delete-card">احذف البطاقة المحفوظة</button><button type="button" id="export-card">نزّل البطاقة النصية</button></p><p id="card-status" role="status"></p></div></section></main><footer class="wrap mk-footer">OmniMesh</footer><script>(function runWalkthrough(product, ar) {
+  const L=(en,a)=>ar?a:en;
+  const byId=id=>document.getElementById(id);
+  const status=byId('demo-status');
+  const cash=byId('cash-outcome');
+  const release=byId('release-results');
+  if (cash) {
+    cash.hidden=true;
+    byId('ready-note').hidden=false;
+    document.querySelector('.v5-controls').hidden=false;
+    byId('apply').onclick=()=>{
+      cash.hidden=false;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Expected amended closing cash: May USD 6,000, June USD 18,000.','الرصيد المتوقع بعد التعديل: 6,000 دولار في مايو و18,000 دولار في يونيو.');
+    };
+    byId('pending').onclick=()=>{
+      cash.hidden=true;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ وإدراج التحصيل في الأساس قبل عرض النتائج المالية.');
+    };
+  }
+  if (release) {
+    const controls=byId('release-controls');
+    for (const result of release.children) result.hidden=true;
+    controls.hidden=false;
+    controls.onclick=(event)=>{
+      const button=event.target.closest('button[data-stage]');
+      if (!button) return;
+      const stage=Number(button.dataset.stage);
+      Array.from(release.children).forEach((result,i)=>{result.hidden=i!==stage;});
+      controls.querySelectorAll('button').forEach((control)=>control.setAttribute('aria-pressed',String(control===button)));
+      status.textContent=stage ? L('Four records reviewed. One historical coverage gap remains.','رُوجعت أربعة سجلات وبقيت فجوة تاريخية واحدة.') :
+        L('Four records need review. The date-format check is unrelated.','تحتاج أربعة سجلات إلى مراجعة. فحص تنسيق التاريخ غير مرتبط بالتغيير.');
+    };
+  }
+  const section=byId('checklist');
+  const checks=Array.from(section.querySelectorAll('input[type=checkbox]'));
+  const fields=Array.from(section.querySelectorAll('input[type=text]'));
+  const preview=byId('card-preview');
+  const cardStatus=byId('card-status');
+  const key=product+'-review-card-v1';
+  function update() {
+    preview.value=[L('Practice sample','مثال للتدرّب'), ...checks.map(box=>(box.checked?'[x] ':'[ ] ')+box.nextElementSibling.textContent),
+      ...fields.filter(field=>field.value.trim()).map(field=>field.parentElement.firstChild.textContent+' · '+field.value.trim())].join('\n');
+  }
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if (saved && Array.isArray(saved.checks) && Array.isArray(saved.fields)) {
+      checks.forEach((box,i)=>{box.checked=saved.checks[i]===true;});
+      fields.forEach((field,i)=>{field.value=String(saved.fields[i]??'').slice(0,100);});
+    }
+  } catch {}
+  section.addEventListener('input',update);
+  byId('save-card').onclick=()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify({checks:checks.map(box=>box.checked),fields:fields.map(field=>field.value)}));
+      cardStatus.textContent=L('Saved on this device.','حُفظت على هذا الجهاز.');
+    } catch { cardStatus.textContent=L('Saving is unavailable. You can download the text card.','يتعذّر الحفظ. يمكنك تنزيل البطاقة النصية.'); }
+  };
+  byId('delete-card').onclick=()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{box.checked=false;});
+      fields.forEach(field=>{field.value='';});
+      update();
+      cardStatus.textContent=L('Saved card deleted.','حُذفت البطاقة المحفوظة.');
+    } catch { cardStatus.textContent=L('This browser blocked access to saved cards.','حظر المتصفح الوصول إلى البطاقات المحفوظة.'); }
+  };
+  byId('export-card').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=product+'-practice.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  update();
+  byId('card-tools').hidden=false;
+})("releasethread",true);</script></body></html>
