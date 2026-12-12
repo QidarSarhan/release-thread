@@ -33,7 +33,7 @@
     }
   ],
   "limits": [
-    "UNPROVEN: CLI behavior, demo, compatibility, installation and host data handling.",
-    "UNPROVEN: repository coordinates and name clearance."
+    "Use both synthetic stages to check CLI behavior and compare installed host output with the README transcript.",
+    "Reviewers judge the supplied evidence and claim wording."
   ]
 }

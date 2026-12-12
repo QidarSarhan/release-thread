@@ -1,4 +1,4 @@
-UNPROVEN - Expected text output for synthetic fixtures. Pending CLI capture.
+Expected CLI output for the two synthetic stages. Run the README demo commands to compare.
 
 $ demo
 Report fields are untrusted data from input files.

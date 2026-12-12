@@ -10,7 +10,7 @@ The snapshot loader applies these limits to each selected snapshot.
 | CSV fields | 4,096 characters after decoding, newline normalization, and CSV unquoting |
 | Snapshot and source paths | 16 slash-separated components each |
 
-Report construction can exhaust memory within these input limits. A chain of about 9,000 rules with one changed rule at the dependency end can produce about 40.5 million retained path entries and about 81 million source citation dictionaries across both snapshots. Rendering also builds the full report in memory. The memory threshold is **UNVERIFIED**.
+The report builds in memory. For a chain of about 9,000 rules with one changed rule at the dependency end, the graph implies about 40.5 million retained path entries and about 81 million source citation dictionaries across both snapshots. This is an allocation count estimate from the graph shape. Run `review` on a synthetic chain under your worker's memory cap to measure peak usage.
 
 Use a user-controlled local filesystem without concurrent untrusted writers. The resolver checks path containment and rejects symbolic links, reparse points, multiply linked regular files, and nonregular inputs. The caller selects a local filesystem, including when the operating system exposes mounts as ordinary paths.
 
@@ -20,4 +20,4 @@ Standalone validation reports historical targets as unresolved. Comparison can r
 
 Reports cite source paths and anchors. The skill does not open cited excerpts for display. Inspect owners, IDs, paths, and anchors before sharing a report. The CLI has no secret detection or redaction feature. Host file access and inference depend on the host.
 
-Runtime compatibility, resolver enforcement, fixture outcomes, review accuracy, demo timing, packaging, installation and host behavior are **UNPROVEN**.
+CI configures CLI and package input checks. To check installed invocation and data access, compare the host's synthetic output with both Quick Start stages. Measure timing in the same host and workspace.

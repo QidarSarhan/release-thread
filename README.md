@@ -1,8 +1,10 @@
 # Release Thread
 
+**Status** · [v0.1.0](https://github.com/QidarSarhan/release-thread/releases/tag/v0.1.0), first public release.
+
 Release Thread v0.1.0 compares release snapshots and identifies records for human review.
 
-## Synthetic demo
+## Quick Start
 
 Run from the product root. On Windows, replace `python3` with `py -3`.
 
@@ -13,7 +15,7 @@ python3 -I skills/release-thread/scripts/release_thread.py demo --stage reviewed
 
 The fictional CSV export rule changes from workspace members (`R-EXPORT@A`) to workspace admins only (`R-EXPORT@B`). QA needs to recheck admin export and member denial. Security needs to reconfirm the role control. The draft claim “Every workspace member can export CSV” is on hold in the baseline. Follow its dependency to revision A and the source anchors for both rule revisions. The unrelated date-format check stays outside the expected findings.
 
-Expected changed-stage summary and exit code 1. CLI execution is **UNPROVEN**.
+Expected changed-stage summary and exit code 1. The unit suite compares stdout and exit codes for both synthetic stages.
 
 ```text
 Summary
@@ -36,4 +38,33 @@ Reports provide source paths and anchors. The skill does not open cited excerpts
 - [Limits](skills/release-thread/references/limits.md)
 - [Security policy](SECURITY.md)
 
-Runtime behavior, packaging, CI, installation, host data handling, and demo timing are **UNPROVEN**. Repository: https://github.com/QidarSarhan/release-thread. Apache-2.0 licensed. Name clearance is **UNPROVEN**; this is not a trademark search.
+Apache-2.0 licensed.
+
+## Install
+
+Build `dist/release-thread-skill.zip` with `python3 -I tools/build.py --dist`. The archive contains the standalone `release-thread/` skill folder.
+
+Copy the full `skills/release-thread/` directory from the checkout to the matching project location. Each path below ends at the installed skill directory.
+
+| Host | Project location |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/release-thread/` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/release-thread/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/release-thread/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | `.github/skills/release-thread/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/release-thread/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/release-thread/` |
+| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize > Skills, upload a ZIP with `release-thread/` at the archive root and `release-thread/SKILL.md` inside it. |
+
+Ask the host to use release-thread explicitly. Check discovery with a synthetic example before supplying your own inputs. CI covers the terminal workflow and package checks.
+
+## Verified
+
+These checks are configured in CI. See the workflow runs for results by commit.
+
+| Check | CI command and scope | Runner and Python |
+| --- | --- | --- |
+| Unit tests | `python -I -W error -m unittest discover -s tests`. Snapshot validation, review findings, resolver cases and both synthetic transcripts. | Ubuntu and Windows on 3.11, macOS on 3.14 |
+| Package check | `python -I tools/build.py --check` | Ubuntu and Windows on 3.11, macOS on 3.14 |
+
+[CI workflow runs](https://github.com/QidarSarhan/release-thread/actions/workflows/ci.yml)

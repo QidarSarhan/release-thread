@@ -1,6 +1,6 @@
 # Release Thread input and report contract
 
-Version 0.1.0. This contract is frozen for the scaffold. Implementation and enforcement are **UNPROVEN**.
+Version 0.1.0. Run the unit suite to check validation and comparison against the shipped fixtures.
 
 ## Snapshots
 
@@ -30,7 +30,7 @@ Edges point from dependent to dependency. Only these ordered kind pairs are allo
 | `depends_on` | `rule`, `evidence`, `qa`, `control`, `claim` | `rule` |
 | `substantiated_by` | `claim` | `qa`, `evidence` |
 
-An edge key is `[from_id,from_revision,relation,to_id,to_revision]`. Require a local source record and a unique edge key per snapshot. Link states are `draft` and `approved`. Reject cycles in each snapshot's approved graph. In a comparison a target can resolve to the other snapshot's historical baseline record when the link is in the after snapshot. An approved historical target creates a stale finding if superseded or removed. Unknown targets outside the permitted pair fail comparison. Standalone validation reports unresolved targets as coverage gaps.
+An edge key is `[from_id,from_revision,relation,to_id,to_revision]`. Require a local source record and a unique edge key per snapshot. Link states are `draft` and `approved`. Reject cycles in each snapshot's approved graph. In a comparison a target can resolve to the other snapshot's historical baseline record when the link is in the after snapshot. An approved historical target creates a stale finding if superseded or removed. Targets that resolve in neither permitted snapshot fail comparison. Standalone validation reports unresolved targets as coverage gaps.
 
 Compare rule additions, removals and revision or digest changes. Traverse approved edges in reverse from the changed keys, seeding both revisions when present. Use the union of both snapshot edge sets, track visited keys and deduplicate findings by ID. Preserve deleted baseline links for this walk. Include a zero-edge path for a changed rule itself. For multiple paths choose the fewest edges, then the lexicographically first sequence of edge keys in dependent-to-dependency order. Report draft and unresolved/stale-target coverage gaps and changed rules without approved dependents.
 
@@ -70,7 +70,7 @@ Decision values are `accept`, `hold` and `retire`. Multiple reviewers may share 
 - A removed item needs a `retire` for its historical key and retirement basis by its responsible role, recorded in the after snapshot.
 - A claim also needs at least one direct current approved `depends_on` rule link. Each such rule needs an approved current `verifies` edge from a current QA record that the claim directly links to with an approved `substantiated_by` edge. Each QA record used to satisfy this condition needs a matching current `qa` acceptance. A responsible reviewer judges actual test coverage and wording.
 
-## Planned command and report format
+## Command and report format
 
 ```text
 demo [--stage changed|reviewed] [--format text|markdown|json]
