@@ -23,7 +23,7 @@ class BuildTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.work = Path(temporary.name)
+        self.work = Path(temporary.name).resolve()  # macOS temp dirs sit behind a symlink
         (self.work / "tools").mkdir()
         shutil.copyfile(ROOT / "tools/build.py", self.work / "tools/build.py")
         shutil.copyfile(ROOT / "product.json", self.work / "product.json")
