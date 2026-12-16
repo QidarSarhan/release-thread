@@ -13,6 +13,61 @@ from test_input import BODY, SnapshotFixture, block, rt
 
 
 class SecurityTests(SnapshotFixture, unittest.TestCase):
+    def test_parent_replaced_after_file_selection(self):
+        reader = rt._SnapshotReader(self.root, "snap")
+        leaf = reader.file("links.csv")
+        self.snapshot.rename(self.root / "original")
+        self.snapshot.mkdir()
+        leaf.write_bytes(b"replacement")
+        with self.assertRaisesRegex(rt.InputError, "unreadable_path"):
+            reader.read(leaf)
+
+    @unittest.skipUnless(rt._ANCHORED, "requires descriptor-relative opens")
+    def test_parent_swap_during_open_cannot_redirect_read(self):
+        reader = rt._SnapshotReader(self.root, "snap")
+        leaf = reader.file("links.csv")
+        expected = leaf.read_text(encoding="utf-8-sig")
+        original_open = os.open
+
+        def swap(name, flags, **kwargs):
+            if name == leaf.name:
+                self.assertIsNotNone(kwargs.get("dir_fd"))
+                self.snapshot.rename(self.root / "original")
+                self.snapshot.mkdir()
+                leaf.write_bytes(b"replacement")
+            return original_open(name, flags, **kwargs)
+
+        with patch.object(os, "open", side_effect=swap):
+            self.assertEqual(reader.read(leaf), expected)
+        with self.assertRaisesRegex(rt.InputError, "unreadable_path"):
+            reader.verify()
+
+    def test_fallback_detects_replacement_before_read(self):
+        reader = rt._SnapshotReader(self.root, "snap")
+        leaf = reader.file("links.csv")
+        original_open = os.open
+
+        def swap(name, flags):
+            leaf.rename(self.root / "old.csv")
+            leaf.write_bytes(b"replacement")
+            return original_open(name, flags)
+
+        with patch.object(rt, "_ANCHORED", False), patch.object(os, "open", side_effect=swap):
+            with self.assertRaisesRegex(rt.InputError, "unreadable_path"):
+                reader.read(leaf)
+
+    def test_earlier_table_changed_while_loading(self):
+        original = rt._SnapshotReader.read
+
+        def mutate(reader, path):
+            data = original(reader, path)
+            if path.name == "reviews.csv":
+                (self.snapshot / "records.csv").write_bytes(b"changed")
+            return data
+
+        with patch.object(rt._SnapshotReader, "read", mutate):
+            self.assert_error("file_changed")
+
     def test_unsafe_snapshot_paths(self):
         for path in ("", ".", "../snap", "snap/../snap", "snap/./child", "/snap",
                      "C:snap", "C:/snap", r"C:\snap", r"\\host\share", "//host/share",
@@ -128,15 +183,17 @@ class SecurityTests(SnapshotFixture, unittest.TestCase):
             self.skipTest(f"FIFO creation unavailable ({type(exc).__name__})")
         open_file = os.open
 
-        def swap_and_open(path, flags):
+        def swap_and_open(path, flags, **kwargs):
+            if flags & os.O_DIRECTORY:
+                return open_file(path, flags, **kwargs)
             self.assertTrue(flags & os.O_NONBLOCK)
             fifo.replace(leaf)
-            return open_file(path, flags)
+            return open_file(path, flags, **kwargs)
 
         with patch.object(os, "open", side_effect=swap_and_open) as opening:
             with self.assertRaises(rt.InputError) as error:
                 reader.read(leaf)
-        opening.assert_called_once()
+        self.assertTrue(opening.called)
         self.assertEqual(error.exception.code, "wrong_path_type")
 
     @unittest.skipUnless(hasattr(os, "O_NOFOLLOW"), "O_NOFOLLOW required")
@@ -146,10 +203,12 @@ class SecurityTests(SnapshotFixture, unittest.TestCase):
         original = self.root / "original.md"
         open_file = os.open
 
-        def swap_and_open(path, flags):
+        def swap_and_open(path, flags, **kwargs):
+            if flags & os.O_DIRECTORY:
+                return open_file(path, flags, **kwargs)
             leaf.rename(original)
             self.symlink(leaf, original)
-            return open_file(path, flags)
+            return open_file(path, flags, **kwargs)
 
         # The link points to the original inode, so identity alone would pass.
         with patch.object(os, "open", side_effect=swap_and_open):
@@ -165,9 +224,11 @@ class SecurityTests(SnapshotFixture, unittest.TestCase):
         replacement.write_text("replacement", encoding="utf-8")
         open_file = os.open
 
-        def swap_and_open(path, flags):
+        def swap_and_open(path, flags, **kwargs):
+            if flags & os.O_DIRECTORY:
+                return open_file(path, flags, **kwargs)
             replacement.replace(leaf)
-            return open_file(path, flags)
+            return open_file(path, flags, **kwargs)
 
         with patch.object(os, "open", side_effect=swap_and_open):
             with self.assertRaises(rt.InputError) as error:

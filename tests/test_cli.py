@@ -11,6 +11,31 @@ from test_reviews import acceptance
 
 
 class CliTests(SnapshotFixture, unittest.TestCase):
+    def test_over_budget_chain_exits_two_without_partial_report(self):
+        rules = [self.record(id=f"R{i}") for i in range(400)]
+        self.write_table("records", *rules)
+        self.write_table("links", *((*a.key, "depends_on", *b.key, "approved")
+                                    for a, b in zip(rules, rules[1:])))
+        self.snapshot = self.root / "after"
+        shutil.copytree(self.root / "snap", self.snapshot)
+        self.write_table("records", *rules[:-1])
+        self.write_table("links")
+        result = self.review("--format", "json")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, b"")
+        self.assertEqual(result.stderr, b"release-thread: report_limit\n")
+
+    def test_documented_attached_paths_allow_leading_hyphens(self):
+        skill = (SCRIPT_DIR.parent / "SKILL.md").read_text(encoding="utf-8")
+        self.snapshot.rename(self.root / "--before")
+        shutil.copytree(self.root / "--before", self.root / "--after")
+        for template in ("validate --root=ROOT --snapshot=SNAPSHOT",
+                         "review --root=ROOT --before=BEFORE --after=AFTER"):
+            self.assertIn(template, skill)
+            args = template.replace("ROOT", ".").replace("SNAPSHOT", "--before")
+            result = self.cli(*args.replace("BEFORE", "--before").replace("AFTER", "--after").split())
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def cli(self, *args, script=SCRIPT_DIR / "release_thread.py"):
         return subprocess.run(
             [sys.executable, "-I", "-X", "utf8=0", str(script), *args],

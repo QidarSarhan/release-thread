@@ -3,12 +3,14 @@
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 
@@ -27,6 +29,9 @@ class BuildTests(unittest.TestCase):
         (self.work / "tools").mkdir()
         shutil.copyfile(ROOT / "tools/build.py", self.work / "tools/build.py")
         shutil.copyfile(ROOT / "product.json", self.work / "product.json")
+        (self.work / "docs").mkdir()
+        for name in ("docs/README.ar.md.in", "README.ar.md"):
+            shutil.copyfile(ROOT / name, self.work / name)
         shutil.copytree(ROOT / SKILL, self.work / SKILL)
 
     def build(self, *args):
@@ -45,6 +50,55 @@ class BuildTests(unittest.TestCase):
         self.assert_built("--check")
         self.assertEqual((metadata.read_bytes(), metadata.stat().st_mtime_ns), before)
         self.assertFalse((self.work / "dist").exists())
+
+    def test_source_limit_precedes_decode_and_publication(self):
+        for name in (SKILL / "SKILL.md", Path("product.json")):
+            with self.subTest(name=name):
+                (self.work / name).write_bytes(b"\xff" * (1024 * 1024 + 1))
+                result = self.build("--dist")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(b"source exceeds 1048576 bytes", result.stderr)
+                self.assertIn(name.as_posix().encode(), result.stderr)
+                self.assertFalse((self.work / "dist").exists())
+
+    def test_failure_installing_checksum_restores_pair_or_empty_directory(self):
+        build = runpy.run_path(str(self.work / "tools/build.py"))
+        replace = os.replace
+
+        def fail_checksum(src, dst):
+            if Path(src).name == "SHA256SUMS" and dst == self.work / SUMS:
+                raise OSError("checksum install failed")
+            replace(src, dst)
+
+        for previous in (False, True):
+            if previous:
+                self.assert_built("--dist")
+            directory = self.work / "dist"
+            directory.mkdir(exist_ok=True)
+            expected = {p.name: p.read_bytes() for p in directory.iterdir()}
+            with patch.object(os, "replace", side_effect=fail_checksum):
+                with self.assertRaisesRegex(OSError, "checksum install failed"):
+                    build["build_dist"]({"new": b"new contents"})
+            self.assertEqual({p.name: p.read_bytes() for p in directory.iterdir()}, expected)
+
+    def test_busy_publisher_is_left_alone(self):
+        lock = self.work / "dist/.publishing"
+        lock.mkdir(parents=True)
+        (lock / "SHA256SUMS").write_bytes(b"busy")
+        result = self.build("--dist")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b".publishing", result.stderr)
+        self.assertEqual((lock / "SHA256SUMS").read_bytes(), b"busy")
+        self.assertFalse((self.work / ZIP).exists())
+
+    def test_arabic_readme_regenerates_from_template(self):
+        target = self.work / "README.ar.md"
+        target.write_bytes(b"stale")
+        self.assertEqual(self.build("--check").returncode, 1)
+        self.assert_built()
+        self.assertEqual(target.read_text(encoding="utf-8"),
+                         (self.work / "docs/README.ar.md.in").read_text(encoding="utf-8"))
+        self.assert_built("--check")
 
     def test_drift_fails_check_and_dist_until_regenerated(self):
         product = self.work / "product.json"

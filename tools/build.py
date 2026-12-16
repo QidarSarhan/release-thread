@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import stat
 import sys
@@ -16,6 +17,8 @@ SLUG = "release-thread"
 SKILL = Path("skills", SLUG)
 AGENT = SKILL / "agents/openai.yaml"
 ARCHIVE = f"{SLUG}-skill.zip"
+ARABIC = Path("README.ar.md")
+MAX_SOURCE_BYTES = 1024 * 1024
 BUNDLE_FILES = (
     "SKILL.md",
     "agents/openai.yaml",
@@ -55,9 +58,29 @@ def checked_path(relative, *, directory=False, missing=False):
 
 def read_text(relative):
     path = checked_path(relative)
-    if path.lstat().st_nlink > 1:
+    info = path.lstat()
+    if info.st_nlink > 1:
         raise BuildError(f"hard-linked source file: {relative.as_posix()}")
-    return path.read_text(encoding="utf-8")
+
+    def opener(name, flags):
+        return os.open(name, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+
+    def unchanged(current):
+        if (not stat.S_ISREG(current.st_mode) or current.st_nlink != 1
+                or not os.path.samestat(info, current) or current.st_size != info.st_size
+                or current.st_mtime_ns != info.st_mtime_ns):
+            raise BuildError(f"source changed: {relative.as_posix()}")
+
+    with open(path, "rb", opener=opener) as stream:
+        unchanged(os.fstat(stream.fileno()))
+        data = stream.read(MAX_SOURCE_BYTES + 1)
+        if len(data) > MAX_SOURCE_BYTES:
+            raise BuildError(f"source exceeds {MAX_SOURCE_BYTES} bytes: {relative.as_posix()}")
+        unchanged(os.fstat(stream.fileno()))
+        unchanged(checked_path(relative).lstat())
+        if len(data) != info.st_size:
+            raise BuildError(f"source changed: {relative.as_posix()}")
+    return data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
 
 
 def agent_metadata():
@@ -100,7 +123,50 @@ def replace_file(path, content):
     with tempfile.TemporaryDirectory(prefix=".build-", dir=path.parent) as staging:
         temporary = Path(staging) / path.name
         temporary.write_bytes(content)
-        temporary.replace(path)
+        os.replace(temporary, path)
+
+
+def publish_pair(output, archive, checksum):
+    # Exclusive staging also serializes publishers. Leave backups on disk if
+    # recovery itself fails, or if the process is killed during publication.
+    staging = output / ".publishing"
+    try:
+        staging.mkdir()
+    except FileExistsError:
+        raise BuildError("dist/.publishing exists. Check for a running or interrupted build.") from None
+    saved = []
+    installed = []
+    try:
+        paths = [checked_path(Path("dist", name), missing=True)
+                 for name in (ARCHIVE, "SHA256SUMS")]
+        for path, content in zip(paths, (archive, checksum)):
+            with (staging / path.name).open("xb") as stream:
+                stream.write(content)
+        # Withdraw the previous checksum before changing its archive.
+        for path in reversed(paths):
+            backup = staging / (path.name + ".old")
+            try:
+                os.replace(path, backup)
+            except FileNotFoundError:
+                continue
+            saved.append((backup, path))
+        for path in paths:
+            os.replace(staging / path.name, path)
+            installed.append(path)
+    except BaseException:
+        for path in reversed(installed):
+            path.unlink()
+        for backup, path in reversed(saved):
+            os.replace(backup, path)
+        raise
+    else:
+        for backup, _ in saved:
+            backup.unlink()
+    finally:
+        for name in (ARCHIVE, "SHA256SUMS"):
+            (staging / name).unlink(missing_ok=True)
+        if not any(staging.iterdir()):
+            staging.rmdir()
 
 
 def build_dist(files):
@@ -118,10 +184,7 @@ def build_dist(files):
     checksum = f"{hashlib.sha256(archive).hexdigest()}  {ARCHIVE}\n".encode("ascii")
     output = checked_path(Path("dist"), directory=True, missing=True)
     output.mkdir(exist_ok=True)
-    archive_path = checked_path(Path("dist", ARCHIVE), missing=True)
-    checksum_path = checked_path(Path("dist", "SHA256SUMS"), missing=True)
-    replace_file(archive_path, archive)
-    replace_file(checksum_path, checksum)
+    publish_pair(output, archive, checksum)
 
 
 def main(argv=None):
@@ -133,12 +196,16 @@ def main(argv=None):
 
     try:
         metadata = agent_metadata()
+        arabic = read_text(Path("docs/README.ar.md.in"))
         if args.check or args.dist:
+            if read_text(ARABIC) != arabic:
+                raise BuildError("README.ar.md is stale. Run tools/build.py to regenerate it.")
             files = skill_entries(metadata)
             if args.dist:
                 build_dist(files)
         else:
             replace_file(checked_path(AGENT, missing=True), metadata.encode("utf-8"))
+            replace_file(checked_path(ARABIC, missing=True), arabic.encode("utf-8"))
     except (BuildError, OSError, ValueError) as exc:
         if hasattr(sys.stderr, "reconfigure"):
             sys.stderr.reconfigure(newline="\n")

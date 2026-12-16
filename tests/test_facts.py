@@ -43,6 +43,11 @@ class FactsTests(unittest.TestCase):
         excerpt = readme.split("```text\n", 1)[1].split("```", 1)[0]
         changed = TRANSCRIPT.read_text(encoding="utf-8").split("\n$ demo --stage reviewed\n", 1)[0]
         self.assertTrue(changed.endswith("\n" + excerpt))
+        arabic = (ROOT / "README.ar.md").read_text(encoding="utf-8")
+        self.assertIn(excerpt, arabic)
+        self.assertIn(readme.split("```sh\n", 1)[1].split("```", 1)[0], arabic)
+        self.assertIn("رمز الخروج 1", arabic)
+        self.assertIn("رمز الخروج 0", arabic)
 
     def test_changed_demo_finds_only_export_scope(self):
         result = cli("demo", "--format", "json")

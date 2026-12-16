@@ -10,7 +10,7 @@ The snapshot loader applies these limits to each selected snapshot.
 | CSV fields | 4,096 characters after decoding, newline normalization, and CSV unquoting |
 | Snapshot and source paths | 16 slash-separated components each |
 
-The report builds in memory. For a chain of about 9,000 rules with one changed rule at the dependency end, the graph implies about 40.5 million retained path entries and about 81 million source citation dictionaries across both snapshots. This is an allocation count estimate from the graph shape. Run `review` on a synthetic chain under your worker's memory cap to measure peak usage.
+Comparison allows 50,000 dependency edges across all finding paths, counting shared edges each time they appear. The CLI allows 16 MiB of UTF-8 report content before the final newline in the selected format. Exceeding either limit produces `report_limit` and exit 2 with no partial report. Reduce the comparison scope or shorten dependency chains.
 
 Use a user-controlled local filesystem without concurrent untrusted writers. The resolver checks path containment and rejects symbolic links, reparse points, multiply linked regular files, and nonregular inputs. The caller selects a local filesystem, including when the operating system exposes mounts as ordinary paths.
 

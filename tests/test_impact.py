@@ -1,6 +1,7 @@
 """Impact analysis tests for synthetic release snapshots."""
 
 import unittest
+from unittest.mock import patch
 
 from test_input import SHA, rt
 
@@ -18,6 +19,26 @@ def snapshot(*records, links=()):
 
 
 class ImpactTests(unittest.TestCase):
+    def test_chain_refused_before_expanding_shared_paths(self):
+        rules = [record(str(i)) for i in range(400)]
+        edges = [link(a, b) for a, b in zip(rules, rules[1:])]
+        before = snapshot(*rules, links=edges)
+        after = snapshot(*rules[:-1])
+        with patch.object(rt, "_finding", side_effect=AssertionError("expanded path")):
+            with self.assertRaisesRegex(rt.InputError, "report_limit"):
+                rt.compare_snapshots(before, after)
+
+    def test_render_limit_counts_encoded_bytes_in_every_format(self):
+        report = rt.compare_snapshots(snapshot(), snapshot(record("R", owner="م" * 20)))
+        for fmt in ("json", "text", "markdown"):
+            expected = rt.render_report(report, fmt)
+            size = len(expected.encode("utf-8"))
+            with patch.object(rt, "MAX_REPORT_BYTES", size):
+                self.assertEqual(rt.render_report(report, fmt), expected)
+            with patch.object(rt, "MAX_REPORT_BYTES", size - 1):
+                with self.assertRaisesRegex(rt.InputError, "report_limit"):
+                    rt.render_report(report, fmt)
+
     def test_rule_addition_and_removal(self):
         removed = record("R-OLD")
         added = record("R-NEW")

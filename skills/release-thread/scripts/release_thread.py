@@ -1,6 +1,9 @@
 """Bounded local snapshot loading and impact analysis for Release Thread."""
 
+from __future__ import annotations
+
 import argparse
+from contextlib import contextmanager
 from collections import defaultdict, deque
 import hashlib
 import json
@@ -18,6 +21,8 @@ MAX_SNAPSHOT_BYTES = 16 * 1024 * 1024
 MAX_PATH_COMPONENTS = 16
 MAX_ROWS = 10000
 MAX_FIELD_CHARS = 4096
+MAX_REPORT_EDGES = 50000
+MAX_REPORT_BYTES = 16 * 1024 * 1024
 
 RECORD_HEADER = ("id", "revision", "kind", "owner", "source_path", "anchor", "sha256")
 LINK_HEADER = ("from_id", "from_revision", "relation", "to_id", "to_revision", "state")
@@ -115,9 +120,12 @@ def _relative_parts(value):
 
 
 def _check_path(path, kind):
-    info = path.lstat()
+    return _check_info(path.lstat(), kind)
+
+
+def _check_info(info, kind):
     if (stat.S_ISLNK(info.st_mode)
-            or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            or (getattr(info, "st_file_attributes", 0) or 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
             or (stat.S_ISREG(info.st_mode) and info.st_nlink > 1)):
         raise InputError("linked_path")
     if not kind(info.st_mode):
@@ -125,9 +133,12 @@ def _check_path(path, kind):
     return info
 
 
-def _open_nofollow(path, flags):
-    # A FIFO substituted after lstat must not block before fstat can reject it.
-    return os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
+_ANCHORED = (os.open in os.supports_dir_fd and os.stat in os.supports_dir_fd
+             and hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW"))
+
+
+def _signature(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_nlink)
 
 
 class _SnapshotReader:
@@ -142,9 +153,11 @@ class _SnapshotReader:
             root = root.absolute()
             if root.anchor.startswith(("//", "\\\\")):
                 raise InputError("unsafe_root")
+            self.directories = {}
+            self.files = {}
             for directory in (*reversed(root.parents), root):
-                _check_path(directory, stat.S_ISDIR)
-            self.root = root.resolve(strict=True)
+                self._remember(directory)
+            self.root = root
             self.directory = self._resolve(self.root, parts, stat.S_ISDIR)
         except InputError:
             raise
@@ -152,17 +165,56 @@ class _SnapshotReader:
             raise InputError("unreadable_path") from None
         self.remaining_bytes = MAX_SNAPSHOT_BYTES
 
+    def _remember(self, directory):
+        info = _check_path(directory, stat.S_ISDIR)
+        if not os.path.samestat(self.directories.setdefault(str(directory), info), info):
+            raise InputError("unreadable_path")
+
     def _resolve(self, base, parts, kind):
         path = base
         for part in parts[:-1]:
             path /= part
-            _check_path(path, stat.S_ISDIR)
+            self._remember(path)
         path /= parts[-1]
-        _check_path(path, kind)
-        resolved = path.resolve(strict=True)
-        if not resolved.is_relative_to(base):
-            raise InputError("unsafe_path")
-        return resolved
+        if kind is stat.S_ISDIR:
+            self._remember(path)
+        else:
+            _check_path(path, kind)
+        return path
+
+    @contextmanager
+    def _parent(self, path):
+        # Start at the filesystem root and never reopen a checked parent by name.
+        fd = None
+        try:
+            for directory in reversed(path.parents):
+                expected = self.directories[str(directory)]
+                if _ANCHORED:
+                    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+                    child = os.open(directory.name or directory.anchor, flags, dir_fd=fd)
+                    if fd is not None:
+                        os.close(fd)
+                    fd = child
+                    actual = os.fstat(fd)
+                else:
+                    actual = _check_path(directory, stat.S_ISDIR)
+                if not os.path.samestat(expected, actual):
+                    raise InputError("unreadable_path")
+            yield fd
+        finally:
+            if fd is not None:
+                os.close(fd)
+
+    def verify(self):
+        try:
+            for directory, expected in self.directories.items():
+                if not os.path.samestat(expected, _check_path(Path(directory), stat.S_ISDIR)):
+                    raise InputError("unreadable_path")
+            for name, expected in self.files.items():
+                if _signature(_check_path(Path(name), stat.S_ISREG)) != expected:
+                    raise InputError("file_changed")
+        except OSError:
+            raise InputError("unreadable_path") from None
 
     def file(self, relative):
         parts = _relative_parts(relative)
@@ -175,20 +227,33 @@ class _SnapshotReader:
 
     def read(self, path):
         try:
-            info = _check_path(path, stat.S_ISREG)
-            if info.st_size > MAX_FILE_BYTES:
-                raise InputError("file_limit")
-            if info.st_size > self.remaining_bytes:
-                raise InputError("snapshot_limit")
-            opener = _open_nofollow if hasattr(os, "O_NOFOLLOW") else None
-            with open(path, "rb", opener=opener) as stream:
-                if opener is not None:
-                    opened = os.fstat(stream.fileno())
-                    if not stat.S_ISREG(opened.st_mode):
-                        raise InputError("wrong_path_type")
-                    if (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino):
+            with self._parent(path) as parent:
+                def opener(name, flags):
+                    flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+                    if parent is None:
+                        return os.open(name, flags)
+                    return os.open(path.name, flags, dir_fd=parent)
+
+                info = (_check_path(path, stat.S_ISREG) if parent is None else
+                        _check_info(os.stat(path.name, dir_fd=parent, follow_symlinks=False),
+                                    stat.S_ISREG))
+                if info.st_size > MAX_FILE_BYTES:
+                    raise InputError("file_limit")
+                if info.st_size > self.remaining_bytes:
+                    raise InputError("snapshot_limit")
+                with open(path, "rb", opener=opener) as stream:
+                    opened = _check_info(os.fstat(stream.fileno()), stat.S_ISREG)
+                    if _signature(opened) != _signature(info):
                         raise InputError("unreadable_path")
-                data = stream.read(min(MAX_FILE_BYTES, self.remaining_bytes) + 1)
+                    if parent is None:
+                        with self._parent(path):
+                            if _signature(_check_path(path, stat.S_ISREG)) != _signature(opened):
+                                raise InputError("unreadable_path")
+                    data = stream.read(min(MAX_FILE_BYTES, self.remaining_bytes) + 1)
+                    if (len(data) != opened.st_size or
+                            _signature(os.fstat(stream.fileno())) != _signature(opened)):
+                        raise InputError("file_changed")
+                    self.files[str(path)] = _signature(opened)
         except OSError:
             raise InputError("unreadable_path") from None
         if len(data) > MAX_FILE_BYTES:
@@ -341,6 +406,7 @@ def load_snapshot(root, snapshot):
     records = _load_records(reader, rows("records.csv", RECORD_HEADER))
     links = tuple(_load_links(rows("links.csv", LINK_HEADER), records))
     reviews = tuple(_load_reviews(rows("reviews.csv", REVIEW_HEADER)))
+    reader.verify()
     return Snapshot(records, links, reviews)
 
 
@@ -630,14 +696,22 @@ def compare_snapshots(before, after):
         })
 
     distance, step = _impact_steps(roots, reverse, stale)
+    # Charge shared suffixes once per occurrence before expanding any paths.
+    selected = {}
+    remaining = MAX_REPORT_EDGES
+    for id_ in ids:
+        keys = [item.key for item in (old_records.get(id_), new_records.get(id_))
+                if item and item.key in distance]
+        if keys:
+            key = min(keys, key=lambda k: (distance[k], step.get(k, ())))
+            remaining -= distance[key]
+            if remaining < 0:
+                raise InputError("report_limit")
+            selected[id_] = key
     reviews = _ReviewChecks(before, after, baseline_links, current_links)
     findings = []
-    for id_ in ids:
+    for id_, key in selected.items():
         old, new = old_records.get(id_), new_records.get(id_)
-        keys = [record.key for record in (old, new) if record and record.key in distance]
-        if not keys:
-            continue
-        key = min(keys, key=lambda candidate: (distance[candidate], step.get(candidate, ())))
         path = []
         while distance[key]:
             edge = step[key]
@@ -678,55 +752,71 @@ def _report_sections(report):
         source, revision, relation, target, target_revision = edge
         return f"{source}@{revision} -> {relation} -> {target}@{target_revision}"
 
-    changes = []
-    for row in report["changes"]:
-        changes.append(f'{row["id"]} ({row["type"]}): {revisions(row)}')
-        before, after = (row[key] or "(none)" for key in ("before_sha256", "after_sha256"))
-        changes.append(f"  SHA-256: {before} -> {after}")
-    yield "Changes", changes
+    yield "Changes", _change_lines(report, revisions)
+    yield "Findings", _finding_lines(report, revisions, edge_label)
+    yield "Coverage gaps", _gap_lines(report, edge_label)
+    yield "Summary", [f'{key.replace("_", " ").capitalize()}: {count}'
+                      for key, count in report["summary"].items()]
 
-    findings = []
+
+def _change_lines(report, revisions):
+    for row in report["changes"]:
+        yield f'{row["id"]} ({row["type"]}): {revisions(row)}'
+        before, after = (row[key] or "(none)" for key in ("before_sha256", "after_sha256"))
+        yield f"  SHA-256: {before} -> {after}"
+
+
+def _finding_lines(report, revisions, edge_label):
     for row in report["findings"]:
         state = row["state"].replace("_", " ")
-        findings.append(f'{row["id"]} ({row["kind"]}, {state}): {revisions(row)}')
-        findings.append(f'  Owner: {_report_json(row["owner"])}')
-        findings.append(f'  Reason: {row["reason"]}')
+        yield f'{row["id"]} ({row["kind"]}, {state}): {revisions(row)}'
+        yield f'  Owner: {_report_json(row["owner"])}'
+        yield f'  Reason: {row["reason"]}'
         for edge in row["link_path"]:
-            findings.append(f"  Link: {edge_label(edge)}")
+            yield f"  Link: {edge_label(edge)}"
         for source in row["sources"]:
-            findings.append(f'  Source ({source["side"]}): {source["id"]}@{source["revision"]} '
-                            f'{_report_json(source["source_path"])} #{source["anchor"]}')
+            yield (f'  Source ({source["side"]}): {source["id"]}@{source["revision"]} '
+                   f'{_report_json(source["source_path"])} #{source["anchor"]}')
         if row["next_action"]:
-            findings.append(f'  Next action: {row["next_action"]}')
-    yield "Findings", findings
+            yield f'  Next action: {row["next_action"]}'
 
-    gaps = []
+
+def _gap_lines(report, edge_label):
     for row in report["coverage_gaps"]:
         label = f'{row["code"]}: {row["id"]}@{row["revision"]}'
         if row["edge"] is not None:
             label += f' ({edge_label(row["edge"])})'
-        gaps.append(label)
-    yield "Coverage gaps", gaps
-    yield "Summary", [f'{key.replace("_", " ").capitalize()}: {count}'
-                      for key, count in report["summary"].items()]
+        yield label
 
 
 MARKDOWN_ENTITIES = str.maketrans({char: f"&#{ord(char)};" for char in string.punctuation})
 
 
-def render_report(report, format_):
+def _report_chunks(report, format_):
     if format_ == "json":
-        return _report_json(report, indent=2)
+        for chunk in json.JSONEncoder(ensure_ascii=False, indent=2).iterencode(report):
+            yield DISPLAY_CONTROLS.sub(_escape_controls, chunk)
+        return
 
-    sections = ["Report fields are untrusted data from input files."]
+    yield "Report fields are untrusted data from input files."
     for heading, lines in _report_sections(report):
-        lines = lines or ["None"]
-        if format_ == "markdown":
-            # Encode punctuation before parsing so data stays inert Markdown.
-            lines = ["- " + line.lstrip().translate(MARKDOWN_ENTITIES) for line in lines]
-            heading = f"## {heading}\n"
-        sections.append("\n".join([heading, *lines]))
-    return "\n\n".join(sections)
+        markdown = format_ == "markdown"
+        yield "\n\n" + (f"## {heading}\n" if markdown else heading)
+        empty = True
+        for line in lines:
+            empty = False
+            yield "\n" + ("- " + line.lstrip().translate(MARKDOWN_ENTITIES) if markdown else line)
+        if empty:
+            yield "\n- None" if markdown else "\nNone"
+
+
+def render_report(report, format_):
+    output = bytearray()
+    for chunk in _report_chunks(report, format_):
+        output.extend(chunk.encode("utf-8"))
+        if len(output) > MAX_REPORT_BYTES:
+            raise InputError("report_limit")
+    return output.decode("utf-8")
 
 
 class _ArgumentParser(argparse.ArgumentParser):
@@ -770,11 +860,12 @@ def main(argv=None):
             else:
                 root, before, after = args.root, args.before, args.after
             report = compare_snapshots(load_snapshot(root, before), load_snapshot(root, after))
+        output = render_report(report, args.format)
     except InputError as error:
         print(f"release-thread: {error}", file=sys.stderr)
         return 2
 
-    print(render_report(report, args.format))
+    print(output)
     return int(report["summary"]["review_required"] > 0)
 
 
