@@ -1,5 +1,7 @@
 # Release Thread
 
+<p align="center"><img src="docs/banner.svg" alt="Release Thread follows changed release records to human review."></p>
+
 **Status** · [v0.1.0](https://github.com/QidarSarhan/release-thread/releases/tag/v0.1.0), first public release.
 
 Release Thread v0.1.0 compares release snapshots and identifies records for human review.
@@ -28,6 +30,8 @@ Coverage gaps: 4
 The reviewed fixture narrows the claim to admins, records synthetic QA outcomes for both roles, and carries fresh product, security, and GTM decisions. The historical draft link remains visible as a coverage gap. Expected exit code is 0. Both expected reports are in the [synthetic demo transcript](docs/demo/release-thread-output.txt).
 
 ## Use your snapshots
+
+<p align="center"><img src="docs/flow.svg" alt="Compare before and after snapshots, trace linked records, and identify rechecks and coverage gaps."></p>
 
 Explicitly ask “Use $release-thread to run the demo,” “Use $release-thread to validate this snapshot,” or “Use $release-thread to review these two snapshots.” For validation and review, supply a local root and relative snapshot directories.
 

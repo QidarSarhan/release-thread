@@ -1,5 +1,7 @@
 # Release Thread
 
+<p align="center"><img src="docs/banner.svg" alt="Release Thread banner"></p>
+
 يقارن [الإصدار الأول v0.1.0](https://github.com/QidarSarhan/release-thread/releases/tag/v0.1.0) بين لقطتين لإصدار المنتج ويحدّد السجلات التي تحتاج إلى مراجعة بشرية.
 
 ## تجربة سريعة

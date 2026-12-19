@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-3 -3 38 38" role="img" aria-label="Release Thread square anchors and open stitch">
+<style>.loose{animation:stitch 7s ease-in-out infinite}@keyframes stitch{50%{transform:translateX(2px)}}@media (prefers-reduced-motion: reduce){.loose{animation:none}}</style>
+<rect x="-3" y="-3" width="38" height="38" fill="#eefbfa"/><path fill="#125469" fill-rule="evenodd" d="M2 3h10v10H2Zm3 3v4h4V6Zm15 13h10v10H20Zm3 3v4h4v-4Z"/><g fill="none" stroke="#71324e" stroke-width="3"><path d="M11 8h6v8h8v4"/><path class="loose" d="M6 17v5h6"/></g></svg>

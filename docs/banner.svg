@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Release Thread follows changed release records to human review" font-family="Trebuchet MS,Segoe UI,Arial,sans-serif" fill="#112d35">
+<defs>
+<linearGradient id="cloth" x2="1" y2=".75"><stop stop-color="#21738a"/><stop offset="1" stop-color="#103d50"/></linearGradient>
+<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h4m0 4h4M2 4v4m4-8v4" stroke="#eeFBfa" stroke-opacity=".18"/></pattern>
+<style>.stitch{animation:sew 8s linear infinite}@keyframes sew{to{stroke-dashoffset:-48}}@media (prefers-reduced-motion: reduce){.stitch{animation:none}}</style>
+</defs>
+<rect width="1280" height="640" fill="#eefbfa"/>
+<g transform="translate(83 134) scale(2.8)"><path fill="#125469" fill-rule="evenodd" d="M2 3h10v10H2Zm3 3v4h4V6Zm15 13h10v10H20Zm3 3v4h4v-4Z"/><path d="M11 8h6v8h8v4M6 17v5h6" fill="none" stroke="#71324e" stroke-width="3"/></g>
+<text x="82" y="345" font-size="78" font-weight="bold" letter-spacing="-3">Release Thread</text>
+<text x="88" y="417" font-size="34" fill="#125469">Follow the change to review.</text>
+<path d="M90 489h289m30 0h123" fill="none" stroke="#71324e" stroke-width="4" stroke-dasharray="14 9"/>
+<g transform="translate(726 126) rotate(-7 216 185)">
+<path fill="#112d35" opacity=".13" d="M18 15h345v151H18zM115 243h345v151H115z"/>
+<path fill="url(#cloth)" d="M0 0h345v151H212v-14h-73v14H0zM97 228h140v14h75v-14h130v151H97z"/>
+<path fill="url(#weave)" d="M0 0h345v151H212v-14h-73v14H0zM97 228h140v14h75v-14h130v151H97z"/>
+<path stroke="#b6ebec" stroke-dasharray="9 7" stroke-width="2" d="M0 20h345M97 359h345"/>
+<g font-size="28" fill="#eefbfa"><text x="31" y="81">Before</text><text x="319" y="320">After</text></g>
+<path fill="#eefbfa" d="M161 91h30v30h-30zM259 262h30v30h-30z"/>
+<path class="stitch" fill="none" stroke="#71324e" stroke-width="7" stroke-dasharray="16 8" d="M176 106v85h98v86"/>
+<path stroke="#71324e" stroke-width="5" fill="none" d="M94 167v24h34m23 0h12m128 0h83v-31"/>
+<path fill="#71324e" d="M78 161h22v22H78zM364 143h22v22h-22z"/>
+</g></svg>
