@@ -4,6 +4,14 @@
 
 **Status** · [v0.1.0](https://github.com/QidarSarhan/release-thread/releases/tag/v0.1.0), first public release.
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/release-thread
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/release-thread)](https://skills.sh/QidarSarhan/release-thread)
+
 Release Thread v0.1.0 compares release snapshots and identifies records for human review.
 
 ## Quick Start
