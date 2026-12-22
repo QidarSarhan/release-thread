@@ -4,6 +4,8 @@
 
 **Status** · [v0.1.0](https://github.com/QidarSarhan/release-thread/releases/tag/v0.1.0), first public release.
 
+**A rule changed between releases. What needs another look?** Release Thread compares two snapshots of your release records, follows the links between them and lists the records that need human review, with source paths and anchors. People make the final decision.
+
 ## Quick install
 
 ```bash
