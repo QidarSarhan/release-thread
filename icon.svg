@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
-  <title id="title">Release Thread symbol</title>
-  <style>:root{--primary:#125469;--accent:#71324E}@media(prefers-color-scheme:dark){:root{--primary:#84DDE0;--accent:#F6AACD}}</style>
-  <path fill="var(--primary)" fill-rule="evenodd" d="M2 3h10v10H2Zm3 3v4h4V6Zm15 13h10v10H20Zm3 3v4h4v-4Z"/><path d="M11 8h6v8h8v4M6 17v5h6" fill="none" stroke="var(--accent)" stroke-width="3"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title"><title id="title">Release Thread symbol</title><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="#ffba68" d="M3 8C15 8 16 25 29 25"/><path stroke="#ff587f" d="M3 24C16 24 16 7 29 7"/><path stroke="#ff825e" d="M3 16C13 16 19 16 29 16"/></g></svg>

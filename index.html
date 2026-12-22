@@ -2,29 +2,18 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release Thread — Follow the change</title>
 <meta name="description" content="A local agent skill for product managers and business analysts. Compare release snapshots and see what needs fresh review, who owns it, and why.">
-
-
-
-
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Release Thread — Follow the change">
 <meta property="og:description" content="A local agent skill for product managers and business analysts. Compare release snapshots and see what needs fresh review, who owns it, and why.">
-
-
 <meta property="og:image:alt" content="Release Thread — Follow the change.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-
-
-
-
-
-
 <link rel="stylesheet" href="identity.css">
 <link rel="canonical" href="https://qidarsarhan.github.io/release-thread/">
 <meta property="og:url" content="https://qidarsarhan.github.io/release-thread/">
@@ -34,257 +23,147 @@
 <meta property="og:image" content="https://qidarsarhan.github.io/release-thread/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://qidarsarhan.github.io/release-thread/social-card.svg">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img src="logo.svg" alt="Release Thread" width="360" height="88"></a><div class="links"><a href="#aha">Walkthrough</a><a href="#blue-ocean">Strategy</a><a href="play/index.html">Arcade</a><a href="ar/index.html" hreflang="ar" lang="ar">العربية</a></div></nav></header><main id="main" class="wrap" tabindex="-1"><header class="hero"><div><p class="eyebrow">Synthetic walkthrough · expected output</p><h1>See what a release change reopens.</h1><p class="lead">Compare two release snapshots. Trace a changed rule to its owners, tests, controls and launch claims.</p><ol class="spine"><li><bdi dir="ltr">R-EXPORT@A</bdi> · Workspace members</li><li><bdi dir="ltr">R-EXPORT@B</bdi> · Export restricted to admins</li><li>QA · Recheck admin access and member denial</li><li>Security · Recheck the role control</li><li>Launch · Hold the member-export claim</li></ol><a class="button primary" href="#aha">Trace the CSV rule</a></div><figure class="scene"><svg viewBox="0 0 576 312" aria-hidden="true" focusable="false">
-<path d="M24 62h180v21h15v128H24ZM368 106h184v147H354V127h14Z" fill="none" stroke="var(--ink)" stroke-width="3"/><g fill="var(--ink)" font-family="var(--data)" font-size="25"><text x="47" y="112">A</text><text x="500" y="225">B</text></g><g fill="var(--paper)" stroke="var(--primary)" stroke-width="4"><path d="M164 136h22v22h-22Zm238 61h22v22h-22Z"/></g><path class="seam" pathLength="1" d="M186 147h65v32h70v29h81" fill="none" stroke="var(--primary)" stroke-width="7"/><g class="finish" fill="none" stroke="var(--accent)" stroke-width="4"><path d="M251 147v-31h34m11 0h15M282 179v65h30m17-65v-30h49"/><path d="M306 111h10v10h-10Zm1 128h10v10h-10Zm68-95h10v10h-10Z" fill="var(--paper)"/></g>
-</svg><figcaption>A seam links revision A to revision B. The open stitch marks a coverage gap.</figcaption><button class="replay" type="button" hidden>Replay illustration</button></figure></header><section id="aha" aria-labelledby="aha-title"><p class="eyebrow">Synthetic walkthrough · expected output</p><h2 id="aha-title">Who needs to look again?</h2><p>Compare the changed rule, the affected records and the human-reviewed snapshot. The unrelated date-format check stays outside the findings.</p><div class="button-row" id="release-controls" hidden><button type="button" class="primary" data-stage="0">Show affected records</button><button type="button" data-stage="1">Reviewed</button></div><p id="demo-status" role="status"></p><div id="release-results"><div class="demo-result"><p>Review required. The changed rule and its approved dependencies bring four records into review.</p><ul><li>Product · <bdi dir="ltr">R-EXPORT@B</bdi> · Confirm the revised acceptance rule.</li><li>QA · <bdi dir="ltr">T-EXPORT@A</bdi> → verifies → <bdi dir="ltr">R-EXPORT@A</bdi> · Recheck admin export and member denial.</li><li>Security · <bdi dir="ltr">C-ACCESS@A</bdi> → controls → <bdi dir="ltr">R-EXPORT@A</bdi> · Reconfirm the role control.</li><li>GTM · <bdi dir="ltr">M-EXPORT@A</bdi> → depends_on → <bdi dir="ltr">R-EXPORT@A</bdi> · Hold the old member-export claim.</li><li>Coverage · Three stale approved targets and one draft substantiation link. The unrelated date-format check is outside the findings.</li></ul></div><div class="demo-result"><p>Reviewed. The updated snapshot records fresh decisions and QA evidence.</p><ul><li>Product · <bdi dir="ltr">R-EXPORT@B</bdi> · Decision recorded for the rule restricting export to admins.</li><li>QA · <bdi dir="ltr">T-EXPORT@B</bdi> · Synthetic outcomes for admin export and member denial.</li><li>Security · <bdi dir="ltr">C-ACCESS@B</bdi> · Role-control decision recorded.</li><li>GTM · <bdi dir="ltr">M-EXPORT@B</bdi> · Claim narrowed to admins.</li><li>Coverage · The historical draft substantiation link remains visible.</li></ul></div></div><details><summary>Follow the held claim</summary><div class="evidence-pair"><div><strong><bdi dir="ltr">R-EXPORT@A</bdi> · Members</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>The old member-export claim points to revision A.</p></div><div><strong><bdi dir="ltr">R-EXPORT@B</bdi> · Export restricted to admins</strong><p><bdi dir="ltr">source.md #export-rule</bdi></p><p>In the reviewed snapshot, QA records both role checks and GTM narrows the claim.</p></div></div><p class="gap">The historical draft substantiation link stays visible as a coverage gap.</p></details></section><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">Role-based recheck checklist</h2><fieldset><legend>Review steps</legend><label class="check-row"><input type="checkbox"><span>Product: confirm the revised rule.</span></label><label class="check-row"><input type="checkbox"><span>QA: recheck admin access and member denial.</span></label><label class="check-row"><input type="checkbox"><span>Security: revisit the role control.</span></label><label class="check-row"><input type="checkbox"><span>GTM: hold or narrow the launch claim and record the gap.</span></label></fieldset><div id="card-tools" hidden><h3>Practice sample</h3><p>Use fictional details. Saving is optional and stays on this device. Clear any field to omit it from the card.</p><div class="practice-fields"><label>Fictional before rule<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Fictional after rule<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Owner action<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>Plain-text card preview<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">Save on this device</button><button type="button" id="delete-card">Delete saved card</button><button type="button" id="export-card">Download text card</button></p><p id="card-status" role="status"></p></div><a class="button" href="walkthrough.html" download>Download offline walkthrough</a></section><section class="v5-panel v5-strategy" id="strategy" aria-labelledby="strategy-title">
-    <h2 id="strategy-title">Know which release decisions to reopen</h2>
-    <div class="v5-grid"><article><h3>Who it’s for</h3><p>Product managers and business analysts on B2B teams coordinating acceptance rules, QA, security controls and launch wording.</p></article><article><h3>The job</h3><p>When an acceptance rule changes, identify which linked checks, controls and claims need another review, who owns them and which source explains the change.</p></article><article><h3>Why now</h3><p>At release review, the changed rule can already be in the current snapshot while tests or draft claims still refer to the old revision. Trace those links before relying on those records.</p></article><article><h3>Alternatives</h3><p>A requirements-management tool or a Markdown-and-spreadsheet workflow can serve as a comparison point. Release Thread compares explicit revisions and approved links in supplied snapshots. Comparative coverage and effort are UNPROVEN.</p></article><article><h3>Scope limits</h3><p>The report follows supplied records and typed links. Reviewers judge evidence and claim wording. The skill reports source pointers, and the CLI has no secret detection or redaction.</p></article></div>
-    <div class="v5-flow"><h3>From changed rule to fresh review</h3><ol><li>Select a local root with relative directories for the baseline and current snapshots.</li><li>Compare rule revisions and trace approved links to affected records.</li><li>Review findings and gaps with their owners, then rerun with a new snapshot containing human decisions.</li></ol></div>
-    <div class="v5-faq"><h3>Common questions</h3><details><summary>Does a reviewed record close every coverage gap?</summary><p>A historical draft link can still appear after the affected records are reviewed. Inspect the gaps in the report.</p></details><details><summary>Where do I see the evidence?</summary><p>The report cites source paths and anchors. Open the cited excerpt yourself to judge the evidence.</p></details></div>
-  </section>
-<aside class="v5-panel" aria-labelledby="chain-title"><h2 id="chain-title">Workflow with MirroredRelease</h2><p>Stage the Release Thread review report alongside the release notes. MirroredRelease checks that both staged copies carry the same report. <a href="#report-handoff">See the report handoff</a></p></aside>
-<section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="blue-ocean-title">
-<style>
-#blue-ocean { color:var(--blue-ocean-text,inherit); padding-block:clamp(1.5rem,4vw,3rem); text-align:start; }
-#blue-ocean :where(h2,h3,h4,p,figure,dl) { margin-block:0 .75rem; }
-#blue-ocean :where(h3) { margin-block-start:1.5rem; }
-#blue-ocean .bo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.75rem; }
-#blue-ocean .bo-card { border:1px solid var(--blue-ocean-border,currentColor); border-radius:var(--radius-feature); padding:1rem; }
-#blue-ocean ul { margin-block:0; padding-inline-start:1.25rem; }
-#blue-ocean li + li { margin-block-start:.4rem; }
-#blue-ocean .bo-chart { display:block; inline-size:min(100%,44rem); block-size:auto; margin-inline:auto; }
-#blue-ocean .bo-gridline { stroke:currentColor; opacity:.25; }
-#blue-ocean .bo-series { fill:none; stroke:currentColor; stroke-width:2; }
-#blue-ocean .bo-s0 { stroke-width:3; }
-#blue-ocean .bo-s1 { stroke-dasharray:8 4; }
-#blue-ocean .bo-s2 { stroke-dasharray:2 4; }
-#blue-ocean .bo-s3 { stroke-dasharray:10 4 2 4; }
-#blue-ocean .bo-key { display:inline-block; inline-size:2rem; block-size:.7rem; vertical-align:middle; margin-inline-end:.3rem; overflow:visible; }
-#blue-ocean .bo-table { overflow-x:auto; }
-#blue-ocean table { inline-size:100%; border-collapse:collapse; font-size:.95em; }
-#blue-ocean :where(th,td) { text-align:start; padding:.5rem; border-block-end:1px solid var(--blue-ocean-border,currentColor); }
-#blue-ocean caption { text-align:start; padding-block:.5rem; }
-#blue-ocean dt { font-weight:700; }
-#blue-ocean dd { margin:0 0 .5rem; }
-#blue-ocean .bo-accent { box-shadow:inset 0 -2px var(--accent,currentColor); }
-</style>
-<h2 id="blue-ocean-title"><span class="bo-accent">Evidence Gates for AI-assisted work</span></h2>
-<p>Before a release goes out, Release Thread compares two local snapshots and shows which QA checks, security controls and customer-facing claims need a fresh human decision. The report includes source anchors, SHA-256 digests for changed records and gaps in the supplied links.</p>
-<h3>Four Actions</h3>
-<div class="bo-grid">
-  <div class="bo-card"><h4>Eliminate</h4><ul><li>Use local snapshots directly for the review.</li><li>Keep automatic approval out of the workflow and rerun with human decisions.</li></ul></div>
-  <div class="bo-card"><h4>Reduce</h4><ul><li>Narrow review to affected records and flagged coverage gaps.</li><li>Use source paths and anchors to locate supporting records.</li></ul></div>
-  <div class="bo-card"><h4>Raise</h4><ul><li>Show owners and coverage gaps alongside findings.</li><li>Keep the previous and current rule revisions available as references.</li></ul></div>
-  <div class="bo-card"><h4>Create</h4><ul><li>Trace a draft launch claim back to the rule revision it depends on.</li><li>Collect QA, security and claim findings in one change report.</li></ul></div>
-</div>
-<h3>Strategy Canvas</h3>
-<figure>
-  <figcaption>Scores are the team’s judgment (UNPROVEN) about workflow emphasis. 1 = low, 2 = medium, 3 = high. Gaps mean the sources do not support a rating.</figcaption>
-  <svg class="bo-chart" viewBox="0 0 650 205" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <g fill="currentColor" text-anchor="middle" font-size="17"><line class="bo-gridline" x1="35" y1="156" x2="615" y2="156"/><text x="19" y="161">1</text><line class="bo-gridline" x1="35" y1="96" x2="615" y2="96"/><text x="19" y="101">2</text><line class="bo-gridline" x1="35" y1="36" x2="615" y2="36"/><text x="19" y="41">3</text><text x="50" y="191">1</text><text x="187.5" y="191">2</text><text x="325" y="191">3</text><text x="462.5" y="191">4</text><text x="600" y="191">5</text><line class="bo-series bo-s0" x1="43" y1="156" x2="180.5" y2="156"/><circle cx="43" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="180.5" y1="156" x2="318" y2="36"/><circle cx="180.5" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="318" y1="36" x2="455.5" y2="36"/><circle cx="318" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="455.5" y1="36" x2="593" y2="36"/><circle cx="455.5" cy="36" r="4" fill="currentColor"/><circle cx="593" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s1" x1="50" y1="36" x2="187.5" y2="36"/><rect x="45" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="182.5" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M332 29l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></g>
-  </svg>
-  <div class="bo-table" tabindex="0" role="region" aria-labelledby="blue-ocean-scores">
-    <table>
-      <caption id="blue-ocean-scores">Canvas scores by factor</caption>
-      <thead><tr><th scope="col">Competing factor</th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s0" x1="0" y1="6" x2="32" y2="6"/><circle cx="16" cy="6" r="4" fill="currentColor"/></svg><bdi>Release Thread</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s1" x1="0" y1="6" x2="32" y2="6"/><rect x="11" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Productboard Spark</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s2" x1="0" y1="6" x2="32" y2="6"/><path d="M16 -1l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Jama Connect</bdi></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">1. Roadmap and portfolio views</th><td>1</td><td>3</td><td>UNPROVEN</td></tr>
-        <tr><th scope="row">2. Feedback synthesis and specs</th><td>1</td><td>3</td><td>UNPROVEN</td></tr>
-        <tr><th scope="row">3. Requirements-to-tests review</th><td>3</td><td>UNPROVEN</td><td>3</td></tr>
-        <tr><th scope="row">4. Local snapshot review</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
-        <tr><th scope="row">5. Review across tests, controls and claims</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
-      </tbody>
-    </table>
-  </div>
-</figure>
-<h3>Three strategy tests</h3>
-<dl>
-  <dt>Focus</dt><dd>Review a changed release against two snapshots.</dd>
-  <dt>Divergence</dt><dd>Follow the same change from tests and controls through to customer-facing claims.</dd>
-  <dt>Compelling tagline</dt><dd>See what a scope change puts back up for review.</dd>
-</dl>
-<h3 id="report-handoff">Report handoff to MirroredRelease</h3>
-<p>Save the Release Thread review output as a file and place it at the same relative path in both staged release directories. MirroredRelease compares paths, sizes, SHA-256 digests and POSIX permission bits. The release team still reviews the findings and coverage gaps.</p>
-<h3>Who is not served</h3>
-<p>Teams seeking portfolio roadmaps, automatic release approval or coverage beyond the supplied snapshots and modeled links.</p>
-</section>
+<script defer src="thread.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img src="logo.svg" width="212" height="32" alt="Release Thread"></a><div id="links"><a href="#aha">Demo</a><a href="#strategy">How it works</a><a href="#blue-ocean">Scope</a><a href="play/index.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-6q1-5 4-5ZM6 11h4M8 9v4m7-1h.1m2-2h.1"/></svg>Arcade</a></div><a class="language" href="ar/index.html" hreflang="ar" lang="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>العربية</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button></nav></header><main id="main" class="wrap" tabindex="-1"><div class="hero"><h1>A rule changed.<br><span>What needs review?</span></h1><div><p>Release Thread compares two release snapshots and shows which tests, controls and claims still rely on the old rule.</p><a class="button primary" href="#demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Run locally</a></div></div><section id="aha" aria-labelledby="aha-title">
+ <div class="scene-head"><div><span class="kicker">Synthetic demo</span><h2 id="aha-title">Who can export CSV?</h2></div>
+ <div id="release-controls" role="group" aria-label="Snapshot" hidden><button data-stage="0" aria-pressed="true">Rule changed</button><button data-stage="1" aria-pressed="false">After review</button></div></div>
+ <div id="release-results"><div class="map">
+ <div class="revisions"><div class="rev"><div class="letter" dir="ltr">A</div><div><code dir="ltr">R-EXPORT@A</code><strong>All members</strong></div><i></i></div><div class="rev"><div class="letter" dir="ltr">B</div><div><code dir="ltr">R-EXPORT@B</code><strong>Admins only</strong></div><i></i></div></div>
+ <div class="loom"><svg xmlns="http://www.w3.org/2000/svg" class="weave" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" fill="none"><defs><filter id="glow" x="-50%" y="-80%" width="200%" height="300%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="light2"><stop stop-color="#ffb7d7"/><stop offset=".20" stop-color="#ff4889"/><stop offset=".4" stop-color="#be155f"/><stop offset=".61" stop-color="#ffb7d7"/><stop offset=".86" stop-color="#ff4889"/><stop offset="1" stop-color="#ffb7d7"/></linearGradient><linearGradient id="light0"><stop stop-color="#fff0a8"/><stop offset=".20" stop-color="#ffb04e"/><stop offset=".4" stop-color="#e95b21"/><stop offset=".61" stop-color="#fff0a8"/><stop offset=".86" stop-color="#ffb04e"/><stop offset="1" stop-color="#fff0a8"/></linearGradient><linearGradient id="light1"><stop stop-color="#ffd497"/><stop offset=".20" stop-color="#ff6948"/><stop offset=".4" stop-color="#cf313e"/><stop offset=".61" stop-color="#ffd497"/><stop offset=".86" stop-color="#ff6948"/><stop offset="1" stop-color="#ffd497"/></linearGradient></defs><g class="strand s2"><path d="M0 75 C94 75 105 30 221 61 S360 300 500 250" stroke="#ff4889" stroke-opacity=".28" stroke-width="26" filter="url(#glow)"/><path d="M0 73.5 C94 73.5 87 -3 204 51 S383 242 500 248.4" stroke="#ffb7d7" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 73.6111 C94 73.6111 88.3333 -1 205.2592 52 S381.2962 246.2962 500 248.5185" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.7222 C94 73.7222 89.6666 1 206.5185 53 S379.5925 250.5925 500 248.6370" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.8333 C94 73.8333 91 3 207.7777 54 S377.8888 254.8888 500 248.7555" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.9444 C94 73.9444 92.3333 6 209.0370 54 S376.1851 259.1851 500 248.8740" stroke="url(#light2)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.0555 C94 74.0555 93.6666 8 210.2962 55 S374.4814 263.4814 500 248.9925" stroke="#ffb7d7" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.1666 C94 74.1666 95 10 211.5555 56 S372.7777 267.7777 500 249.1111" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 74.2777 C94 74.2777 96.3333 12 212.8148 56 S371.0740 272.0740 500 249.2296" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.3888 C94 74.3888 97.6666 14 214.0740 57 S369.3703 276.3703 500 249.3481" stroke="url(#light2)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.5 C94 74.5 99 16 215.3333 58 S367.6666 280.6666 500 249.4666" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.6111 C94 74.6111 100.3333 18 216.5925 58 S365.9629 284.9629 500 249.5851" stroke="#ffb7d7" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.7222 C94 74.7222 101.6666 20 217.8518 59 S364.2592 289.2592 500 249.7037" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.8333 C94 74.8333 103 24 219.1111 60 S362.5555 293.5555 500 249.8222" stroke="url(#light2)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 74.9444 C94 74.9444 104.3333 28 220.3703 61 S360.8518 297.8518 500 249.9407" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.0555 C94 75.0555 105.6666 32 221.6296 61 S359.1481 302.1481 500 250.0592" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.1666 C94 75.1666 107 36 222.8888 62 S357.4444 306.4444 500 250.1777" stroke="#ffb7d7" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.2777 C94 75.2777 108.3333 41 224.1481 63 S355.7407 310.7407 500 250.2962" stroke="url(#light2)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.3888 C94 75.3888 109.6666 45 225.4074 63 S354.0370 315.0370 500 250.4148" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.5 C94 75.5 111 49 226.6666 64 S352.3333 319.3333 500 250.5333" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 75.6111 C94 75.6111 112.3333 54 227.9259 65 S350.6296 323.6296 500 250.6518" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.7222 C94 75.7222 113.6666 58 229.1851 66 S348.9259 327.9259 500 250.7703" stroke="#ffb7d7" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.8333 C94 75.8333 115 62 230.4444 67 S347.2222 332.2222 500 250.8888" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.9444 C94 75.9444 116.3333 67 231.7037 68 S345.5185 336.5185 500 251.0074" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.0555 C94 76.0555 117.6666 71 232.9629 69 S343.8148 340.8148 500 251.1259" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.1666 C94 76.1666 119 75 234.2222 70 S342.1111 345.1111 500 251.2444" stroke="url(#light2)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 76.2777 C94 76.2777 120.3333 79 235.4814 71 S340.4074 349.4074 500 251.3629" stroke="#ffb7d7" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.3888 C94 76.3888 121.6666 84 236.7407 72 S338.7037 353.7037 500 251.4814" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.5 C94 76.5 123 88 238 73 S337 358 500 251.6" stroke="url(#light2)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 72.93 C94 72.93 80.16 -17 197.54 42 S391.74 210.96 500 247.792" stroke="#ff4889" stroke-width=".85" stroke-opacity=".55"/><path d="M0 77.07 C94 77.07 129.84 119 244.46 87 S328.26 389.0399 500 252.208" stroke="#ff4889" stroke-width=".85" stroke-opacity=".55"/><path class="pulse" pathLength="100" d="M0 75.075 C94 75.075 105.9 33 221.85 61 S358.85 302.9 500 250.08" stroke="#ffb7d7" stroke-width="2.2" stroke-dasharray="4 96" stroke-linecap="round"/></g><g class="strand s0"><path d="M0 75 C94 75 105 168 221 160 S360 27 500 50" stroke="#ffb04e" stroke-opacity=".28" stroke-width="26" filter="url(#glow)"/><path d="M0 73.5 C94 73.5 87 216 204 146 S383 75 500 48.4" stroke="#fff0a8" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 73.6111 C94 73.6111 88.3333 212 205.2592 147 S381.2962 71.4444 500 48.5185" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.7222 C94 73.7222 89.6666 209 206.5185 148 S379.5925 67.8888 500 48.6370" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.8333 C94 73.8333 91 205 207.7777 149 S377.8888 64.3333 500 48.7555" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.9444 C94 73.9444 92.3333 202 209.0370 150 S376.1851 60.7777 500 48.8740" stroke="url(#light0)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.0555 C94 74.0555 93.6666 198 210.2962 151 S374.4814 57.2222 500 48.9925" stroke="#fff0a8" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.1666 C94 74.1666 95 195 211.5555 152 S372.7777 53.6666 500 49.1111" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 74.2777 C94 74.2777 96.3333 191 212.8148 153 S371.0740 50.1111 500 49.2296" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.3888 C94 74.3888 97.6666 188 214.0740 154 S369.3703 46.5555 500 49.3481" stroke="url(#light0)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.5 C94 74.5 99 184 215.3333 155 S367.6666 43 500 49.4666" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.6111 C94 74.6111 100.3333 180 216.5925 156 S365.9629 39.4444 500 49.5851" stroke="#fff0a8" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.7222 C94 74.7222 101.6666 177 217.8518 157 S364.2592 35.8888 500 49.7037" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.8333 C94 74.8333 103 173 219.1111 158 S362.5555 32.3333 500 49.8222" stroke="url(#light0)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 74.9444 C94 74.9444 104.3333 170 220.3703 159 S360.8518 28.7777 500 49.9407" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.0555 C94 75.0555 105.6666 166 221.6296 161 S359.1481 25.2222 500 50.0592" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.1666 C94 75.1666 107 163 222.8888 162 S357.4444 21.6666 500 50.1777" stroke="#fff0a8" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.2777 C94 75.2777 108.3333 159 224.1481 163 S355.7407 18.1111 500 50.2962" stroke="url(#light0)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.3888 C94 75.3888 109.6666 156 225.4074 164 S354.0370 14.5555 500 50.4148" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.5 C94 75.5 111 152 226.6666 165 S352.3333 11.0000 500 50.5333" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 75.6111 C94 75.6111 112.3333 148 227.9259 166 S350.6296 7.4444 500 50.6518" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.7222 C94 75.7222 113.6666 145 229.1851 167 S348.9259 3.8888 500 50.7703" stroke="#fff0a8" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.8333 C94 75.8333 115 141 230.4444 168 S347.2222 0.3333 500 50.8888" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.9444 C94 75.9444 116.3333 138 231.7037 169 S345.5185 -3.2222 500 51.0074" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.0555 C94 76.0555 117.6666 134 232.9629 170 S343.8148 -6.7777 500 51.1259" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.1666 C94 76.1666 119 131 234.2222 171 S342.1111 -10.3333 500 51.2444" stroke="url(#light0)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 76.2777 C94 76.2777 120.3333 127 235.4814 172 S340.4074 -13.8888 500 51.3629" stroke="#fff0a8" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.3888 C94 76.3888 121.6666 124 236.7407 173 S338.7037 -17.4444 500 51.4814" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.5 C94 76.5 123 120 238 174 S337 -21 500 51.6" stroke="url(#light0)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 72.93 C94 72.93 80.16 225 197.54 132 S391.74 84.24 500 47.792" stroke="#ffb04e" stroke-width=".85" stroke-opacity=".55"/><path d="M0 77.07 C94 77.07 129.84 111 244.46 188 S328.26 -30.2399 500 52.208" stroke="#ffb04e" stroke-width=".85" stroke-opacity=".55"/><path class="pulse" pathLength="100" d="M0 75.075 C94 75.075 105.9 166 221.85 161 S358.85 24.6 500 50.08" stroke="#fff0a8" stroke-width="2.2" stroke-dasharray="4 96" stroke-linecap="round"/></g><g class="strand s1"><path d="M0 75 C94 75 105 -7 221 96 S360 189 500 150" stroke="#ff6948" stroke-opacity=".28" stroke-width="26" filter="url(#glow)"/><path d="M0 73.5 C94 73.5 87 -37 204 82 S383 124 500 148.4" stroke="#ffd497" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 73.6111 C94 73.6111 88.3333 -35 205.2592 83 S381.2962 128.8148 500 148.5185" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.7222 C94 73.7222 89.6666 -33 206.5185 84 S379.5925 133.6296 500 148.6370" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.8333 C94 73.8333 91 -31 207.7777 85 S377.8888 138.4444 500 148.7555" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 73.9444 C94 73.9444 92.3333 -28 209.0370 86 S376.1851 143.2592 500 148.8740" stroke="url(#light1)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.0555 C94 74.0555 93.6666 -26 210.2962 87 S374.4814 148.0740 500 148.9925" stroke="#ffd497" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.1666 C94 74.1666 95 -24 211.5555 88 S372.7777 152.8888 500 149.1111" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 74.2777 C94 74.2777 96.3333 -21 212.8148 89 S371.0740 157.7037 500 149.2296" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.3888 C94 74.3888 97.6666 -19 214.0740 90 S369.3703 162.5185 500 149.3481" stroke="url(#light1)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 74.5 C94 74.5 99 -17 215.3333 91 S367.6666 167.3333 500 149.4666" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.6111 C94 74.6111 100.3333 -15 216.5925 92 S365.9629 172.1481 500 149.5851" stroke="#ffd497" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.7222 C94 74.7222 101.6666 -12 217.8518 93 S364.2592 176.9629 500 149.7037" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 74.8333 C94 74.8333 103 -10 219.1111 94 S362.5555 181.7777 500 149.8222" stroke="url(#light1)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 74.9444 C94 74.9444 104.3333 -8 220.3703 95 S360.8518 186.5925 500 149.9407" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.0555 C94 75.0555 105.6666 -6 221.6296 97 S359.1481 191.4074 500 150.0592" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.1666 C94 75.1666 107 -3 222.8888 98 S357.4444 196.2222 500 150.1777" stroke="#ffd497" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.2777 C94 75.2777 108.3333 -1 224.1481 99 S355.7407 201.0370 500 150.2962" stroke="url(#light1)" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.3888 C94 75.3888 109.6666 1 225.4074 100 S354.0370 205.8518 500 150.4148" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.5 C94 75.5 111 3 226.6666 101 S352.3333 210.6666 500 150.5333" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="1.55"/><path d="M0 75.6111 C94 75.6111 112.3333 6 227.9259 102 S350.6296 215.4814 500 150.6518" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.7222 C94 75.7222 113.6666 8 229.1851 103 S348.9259 220.2962 500 150.7703" stroke="#ffd497" stroke-opacity="0.85" stroke-width="0.95"/><path d="M0 75.8333 C94 75.8333 115 10 230.4444 104 S347.2222 225.1111 500 150.8888" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 75.9444 C94 75.9444 116.3333 12 231.7037 105 S345.5185 229.9259 500 151.0074" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.0555 C94 76.0555 117.6666 15 232.9629 106 S343.8148 234.7407 500 151.1259" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.1666 C94 76.1666 119 17 234.2222 107 S342.1111 239.5555 500 151.2444" stroke="url(#light1)" stroke-opacity="0.85" stroke-width="1.55"/><path d="M0 76.2777 C94 76.2777 120.3333 19 235.4814 108 S340.4074 244.3703 500 151.3629" stroke="#ffd497" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.3888 C94 76.3888 121.6666 23 236.7407 109 S338.7037 249.1851 500 151.4814" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 76.5 C94 76.5 123 28 238 110 S337 254 500 151.6" stroke="url(#light1)" stroke-opacity="0.52" stroke-width="0.95"/><path d="M0 72.93 C94 72.93 80.16 -53 197.54 68 S391.74 90.3000 500 147.792" stroke="#ff6948" stroke-width=".85" stroke-opacity=".55"/><path d="M0 77.07 C94 77.07 129.84 62 244.46 124 S328.26 287.7 500 152.208" stroke="#ff6948" stroke-width=".85" stroke-opacity=".55"/><path class="pulse" pathLength="100" d="M0 75.075 C94 75.075 105.9 -5 221.85 97 S358.85 192.25 500 150.08" stroke="#ffd497" stroke-width="2.2" stroke-dasharray="4 96" stroke-linecap="round"/></g></svg></div>
+ <div class="targets"><button type="button" class="target" aria-controls="detail-0" aria-expanded="false"><span class="socket"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg></span><span><strong>QA test</strong><code dir="ltr">T-EXPORT@<span class="rev-id">A</span></code></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="target" aria-controls="detail-1" aria-expanded="false"><span class="socket"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6"/></svg></span><span><strong>Security control</strong><code dir="ltr">C-ACCESS@<span class="rev-id">A</span></code></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="target" aria-controls="detail-2" aria-expanded="false"><span class="socket"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-5"/></svg></span><span><strong>Launch claim</strong><code dir="ltr">M-EXPORT@<span class="rev-id">A</span></code></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+ <div class="detail" id="detail-0"><h3>QA test</h3><div data-snapshot="0"><p>Test both roles. An admin should get a CSV file. A member without admin rights should get no file.</p><bdi dir="ltr"><code>T-EXPORT@A → verifies → R-EXPORT@A</code></bdi></div><div data-snapshot="1"><p>QA recorded both outcomes in the example. The admin received the CSV file and the regular member was denied.</p><bdi dir="ltr"><code>T-EXPORT@B → verifies → R-EXPORT@B</code></bdi></div><small><bdi dir="ltr"><code>source.md #export-check</code></bdi> · <bdi dir="ltr"><code>source.md #export-rule</code></bdi></small></div><div class="detail" id="detail-1"><h3>Security control</h3><div data-snapshot="0"><p>Security needs to check that the server verifies the admin role before it generates a CSV file.</p><bdi dir="ltr"><code>C-ACCESS@A → controls → R-EXPORT@A</code></bdi></div><div data-snapshot="1"><p>Security accepted the revised control. It requires a server-side check for the workspace admin role.</p><bdi dir="ltr"><code>C-ACCESS@B → controls → R-EXPORT@B</code></bdi></div><small><bdi dir="ltr"><code>source.md #export-control</code></bdi> · <bdi dir="ltr"><code>source.md #export-rule</code></bdi></small></div><div class="detail" id="detail-2"><h3>Launch claim</h3><div data-snapshot="0"><p>Keep “Every workspace member can export CSV” on hold. That wording still relies on the old rule.</p><bdi dir="ltr"><code>M-EXPORT@A → depends_on → R-EXPORT@A</code></bdi></div><div data-snapshot="1"><p>The launch team approved the narrower claim “Workspace admins can export CSV.”</p><bdi dir="ltr"><code>M-EXPORT@B → depends_on → R-EXPORT@B</code></bdi></div><small><bdi dir="ltr"><code>source.md #export-claim</code></bdi> · <bdi dir="ltr"><code>source.md #export-rule</code></bdi></small></div>
+ <div class="result-line"><div id="demo-status" role="status"><span data-snapshot="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20ZM12 10v4m0 3v.2"/></svg>4 need review</span><span data-snapshot="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5 11-11"/></svg>4 reviewed</span></div>
+ <p data-snapshot="0">Revision B is current. Three approved links still point to A.</p>
+ <p data-snapshot="1">All three links now point to B. One historical draft link remains.</p>
+ <a href="#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> CLI output</a></div></div>
+ <details class="explain"><summary>Why four records?</summary><p>Product reviews the rule itself. QA, Security and the launch team each own a record with an approved link to the old rule. Select a record above to inspect its link. The date-format test points to a different rule, so it stays out of the findings.</p><p>The first report lists three outdated targets and one draft link from the claim to the test. The second keeps that historical draft in the coverage gaps even after all four decisions are recorded.</p></details></section><section id="demo" class="block"><div class="section-head"><h2 id="demo-title">Run the example locally</h2><p>From the repository root, run each command separately. On Windows, use <code dir="ltr">py -3</code> in place of <code dir="ltr">python3</code>.</p></div>
+ <div class="terminal"><article><h3>Rule changed <bdi dir="ltr">exit 1</bdi></h3><div class="command"><code dir="ltr" lang="en">python3 -I skills/release-thread/scripts/release_thread.py demo</code><button class="copy" hidden aria-label="Copy command"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg></button></div><p class="copy-status" role="status"></p><pre dir="ltr" lang="en">Changes: 1
+Review required: 4
+Reviewed: 0
+Coverage gaps: 4</pre><details><summary>Full CLI output</summary><pre dir="ltr" lang="en">Report fields are untrusted data from input files.
 
-<section id="demo" class="demo" aria-labelledby="demo-title">
-      <p class="eyebrow">Synthetic example · expected output</p>
-      <h2 id="demo-title">Who can export CSV?</h2>
-      <p class="demo-intro">One rule changes. Open each stitch to see who needs to review it or a linked record, and why. We ran this example from the CLI on 22 December 2026, on Windows with Python 3.14.</p>
-      <div class="rule-change">
-        <div><p class="meta">Before · <bdi><code>R-EXPORT@A</code></bdi></p><strong>Workspace members</strong></div>
-        <div><p class="meta">After · <bdi><code>R-EXPORT@B</code></bdi></p><strong>Export restricted to workspace admins</strong></div>
-      </div>
-      <div class="trace">
-        <details>
-          <summary><strong>Product</strong> <bdi><code>R-EXPORT@B</code></bdi></summary>
-          <div class="finding">
-            <p>Review the revised acceptance rule. CSV export was available to all workspace members and is now restricted to workspace admins.</p>
-            
-            <p class="meta">Source anchor <bdi dir="ltr"><code>source.md #export-rule</code></bdi></p>
-          </div>
-        </details>
-        <details>
-          <summary><strong>QA</strong> <bdi><code>T-EXPORT@A</code></bdi></summary>
-          <div class="finding">
-            <p>Recheck that admins can export and members without admin privileges are denied. This check verifies the changed rule.</p>
-            <p class="meta">Approved link <bdi dir="ltr"><code>T-EXPORT@A → verifies → R-EXPORT@A</code></bdi></p>
-            <p class="meta">Source anchor <bdi dir="ltr"><code>source.md #export-check</code></bdi></p>
-          </div>
-        </details>
-        <details>
-          <summary><strong>Security</strong> <bdi><code>C-ACCESS@A</code></bdi></summary>
-          <div class="finding">
-            <p>Reconfirm the role control. Its approved link points to revision A of the changed rule.</p>
-            <p class="meta">Approved link <bdi dir="ltr"><code>C-ACCESS@A → controls → R-EXPORT@A</code></bdi></p>
-            <p class="meta">Source anchor <bdi dir="ltr"><code>source.md #export-control</code></bdi></p>
-          </div>
-        </details>
-        <details>
-          <summary><strong>GTM</strong> <bdi><code>M-EXPORT@A</code></bdi></summary>
-          <div class="finding">
-            <p>Keep the draft claim “Every workspace member can export CSV” on hold. The claim depends on the old rule.</p>
-            <p class="meta">Approved link <bdi dir="ltr"><code>M-EXPORT@A → depends_on → R-EXPORT@A</code></bdi></p>
-            <p class="meta">Source anchor <bdi dir="ltr"><code>source.md #export-claim</code></bdi></p>
-          </div>
-        </details>
-      </div>
-      <p class="outside">The unrelated date-format check stays outside the expected findings.</p>
-      <details class="after">
-        <summary>See the expected reviewed stage</summary>
-        <p>The reviewed fixture narrows the claim to admins, records synthetic QA outcomes for both roles, and includes fresh Product, Security, and GTM decisions.</p>
-        <p class="meta">Four findings are marked reviewed. The historical draft link remains a coverage gap.</p>
-      </details>
-    </section><section id="use" class="guide">
-      <h2>Use your snapshots</h2>
-      <div>
-        <p>Ask the skill explicitly and supply a local root and the relative directories for the baseline and current snapshots.</p>
-        <bdi class="prompt" dir="ltr" lang="en"><code>Use $release-thread to review these two snapshots.</code></bdi>
-        <ol class="workflow">
-          <li>Validate selected CSV tables and Markdown source digests.</li>
-          <li>Compare the snapshots and follow approved dependencies for changed rules.</li>
-          <li>Review findings and coverage gaps with their owners and source anchors. Rerun with a new snapshot containing human decisions.</li>
-        </ol>
-      </div>
-    </section><section id="limits" class="guide">
-      <h2>What’s still unproven</h2>
-      <div>
-        <p><bdi>Apache-2.0</bdi> license · QidarSarhan/release-thread · v0.1.0. The repository configures CLI and package checks in CI. Host behavior and timing require local verification.</p>
-        
-        <p>The skill reports source paths and anchors and leaves opening the cited excerpts to the reviewer.</p>
-      </div>
-    </section><section id="play"><h2>The Open Seam</h2><p>Pick the links that need review in three fictional changes. Untimed practice is available.</p><a class="button" href="play/index.html">Open the game</a></section></main><footer class="mk-footer wrap"><p>OmniMesh · Verifiable evidence gates for AI-assisted engineering</p><p><a href="license.txt">Apache-2.0 license</a> · QidarSarhan/release-thread · v0.1.0 · <a href="ar/index.html" hreflang="ar">العربية</a></p></footer>
+Changes
+R-EXPORT (modified): A -&gt; B
+  SHA-256: a8ec9e4fb379c7b24454ddf1aedc3520a972c71c6930700fe2a29ef5b1195f82 -&gt; 47977c42e8a19243bbfcaf6ea11393fecb08876441f5f96e5e6c326a4204b1bf
+
+Findings
+C-ACCESS (control, review required): A -&gt; A
+  Owner: "Security"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: C-ACCESS@A -&gt; controls -&gt; R-EXPORT@A
+  Source (before): C-ACCESS@A "source.md" #export-control
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): C-ACCESS@A "source.md" #export-control
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+M-EXPORT (claim, review required): A -&gt; A
+  Owner: "GTM"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: M-EXPORT@A -&gt; depends_on -&gt; R-EXPORT@A
+  Source (before): M-EXPORT@A "source.md" #export-claim
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): M-EXPORT@A "source.md" #export-claim
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+R-EXPORT (rule, review required): A -&gt; B
+  Owner: "Product"
+  Reason: Acceptance rule changed.
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Next action: Review the affected record.
+T-EXPORT (qa, review required): A -&gt; A
+  Owner: "QA"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: T-EXPORT@A -&gt; verifies -&gt; R-EXPORT@A
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (before): T-EXPORT@A "source.md" #export-check
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@A "source.md" #export-check
+  Next action: Review the affected record.
+
+Coverage gaps
+draft_link: M-EXPORT@A (M-EXPORT@A -&gt; substantiated_by -&gt; T-EXPORT@A)
+stale_target: C-ACCESS@A (C-ACCESS@A -&gt; controls -&gt; R-EXPORT@A)
+stale_target: M-EXPORT@A (M-EXPORT@A -&gt; depends_on -&gt; R-EXPORT@A)
+stale_target: T-EXPORT@A (T-EXPORT@A -&gt; verifies -&gt; R-EXPORT@A)
+
+Summary
+Changes: 1
+Review required: 4
+Reviewed: 0
+Coverage gaps: 4</pre></details></article><article><h3>After review <bdi dir="ltr">exit 0</bdi></h3><div class="command"><code dir="ltr" lang="en">python3 -I skills/release-thread/scripts/release_thread.py demo --stage reviewed</code><button class="copy" hidden aria-label="Copy command"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg></button></div><p class="copy-status" role="status"></p><pre dir="ltr" lang="en">Changes: 1
+Review required: 0
+Reviewed: 4
+Coverage gaps: 1</pre><details><summary>Full CLI output</summary><pre dir="ltr" lang="en">Report fields are untrusted data from input files.
+
+Changes
+R-EXPORT (modified): A -&gt; B
+  SHA-256: a8ec9e4fb379c7b24454ddf1aedc3520a972c71c6930700fe2a29ef5b1195f82 -&gt; 47977c42e8a19243bbfcaf6ea11393fecb08876441f5f96e5e6c326a4204b1bf
+
+Findings
+C-ACCESS (control, reviewed): A -&gt; B
+  Owner: "Security"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: C-ACCESS@A -&gt; controls -&gt; R-EXPORT@A
+  Source (before): C-ACCESS@A "source.md" #export-control
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): C-ACCESS@B "source.md" #export-control
+  Source (after): R-EXPORT@B "source.md" #export-rule
+M-EXPORT (claim, reviewed): A -&gt; B
+  Owner: "GTM"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: M-EXPORT@A -&gt; depends_on -&gt; R-EXPORT@A
+  Source (before): M-EXPORT@A "source.md" #export-claim
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): M-EXPORT@B "source.md" #export-claim
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@B "source.md" #export-check
+R-EXPORT (rule, reviewed): A -&gt; B
+  Owner: "Product"
+  Reason: Acceptance rule changed.
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (after): R-EXPORT@B "source.md" #export-rule
+T-EXPORT (qa, reviewed): A -&gt; B
+  Owner: "QA"
+  Reason: Approved dependency path reaches a changed acceptance rule.
+  Link: T-EXPORT@A -&gt; verifies -&gt; R-EXPORT@A
+  Source (before): R-EXPORT@A "source.md" #export-rule
+  Source (before): T-EXPORT@A "source.md" #export-check
+  Source (after): R-EXPORT@B "source.md" #export-rule
+  Source (after): T-EXPORT@B "source.md" #export-check
+
+Coverage gaps
+draft_link: M-EXPORT@A (M-EXPORT@A -&gt; substantiated_by -&gt; T-EXPORT@A)
+
+Summary
+Changes: 1
+Review required: 0
+Reviewed: 4
+Coverage gaps: 1</pre></details></article></div><p class="note">Recorded on Windows with Python 3.12.14. Exit 1 means the example needs review. Exit 0 still leaves one coverage gap to inspect.</p></section>
+ <section id="strategy" class="block"><h2 id="strategy-title">Review your own release</h2>
+ <div id="use"><p>Give the skill a local root and two relative directories, one for the baseline snapshot and one for the current snapshot. Ask it explicitly to compare them.</p><code dir="ltr" lang="en">Use $release-thread to review these two snapshots.</code></div>
+ <ol class="steps"><li><h3>Prepare both snapshots</h3>Include the Markdown sources and three CSV tables in each directory. <div dir="ltr"><code>records.csv</code> · <code>links.csv</code> · <code>reviews.csv</code></div></li>
+ <li><h3>Follow the approved links</h3>Match each finding to its owner. Open the cited source path at the named anchor and check the evidence yourself.</li>
+ <li><h3>Record the decisions</h3>Have reviewers record their decisions in a new snapshot. Compare it with the baseline again and inspect any remaining gaps.</li></ol></section>
+ <section id="checklist" class="block"><h2 id="check-title">Practice a release review</h2><div class="practice"><fieldset><legend>Review checklist</legend><label class="choice"><input type="checkbox"><span>Product · Confirm the new rule.</span></label><label class="choice"><input type="checkbox"><span>QA · Test an admin and a regular member.</span></label><label class="choice"><input type="checkbox"><span>Security · Check permissions on the server.</span></label><label class="choice"><input type="checkbox"><span>Launch · Hold or revise the claim.</span></label></fieldset>
+ <div id="card-tools" hidden><p>Use fictional details. Save a card in this browser or download it as text.</p><label>Previous rule<input type="text" autocomplete="off" maxlength="100" dir="auto"></label><label>Current rule<input type="text" autocomplete="off" maxlength="100" dir="auto"></label><label>Reviewer’s next step<input type="text" autocomplete="off" maxlength="100" dir="auto"></label><details><summary>Preview text</summary><textarea aria-label="Card preview" id="card-preview" readonly></textarea></details><div class="actions"><button id="save-card" class="primary">Save locally</button><button id="delete-card">Delete card</button><button id="export-card">Download text</button></div><p role="status" id="card-status"></p></div></div>
+ <div class="actions offline"><a href="walkthrough.html">Open walkthrough</a><a href="walkthrough.zip" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Offline walkthrough (ZIP)</a></div></section>
+ <section class="block" id="blue-ocean"><h2 id="blue-ocean-title">Scope and comparisons</h2>
+ <div id="limits"><p>Release Thread follows the records and typed links you supply. People judge the evidence and decide whether to approve the release. Use fictional or manually redacted data. The CLI cannot detect or remove secrets.</p>
+ <p>We ran the CLI demo without an agent host. We didn’t measure runtime or compare coverage and effort against other workflows.</p></div>
+ <details class="ratings"><summary>Compare workflow priorities</summary><p>Scores reflect the team’s own judgment. A score of 1 means low emphasis, 2 medium and 3 high. A dash means the sources were not enough for a rating.</p>
+ <table><caption id="blue-ocean-scores">Workflow emphasis</caption><thead><tr><th scope="col"><bdi>Activity</bdi></th><th scope="col"><bdi>Release Thread</bdi></th><th scope="col"><bdi>Productboard Spark</bdi></th><th scope="col"><bdi>Jama Connect</bdi></th></tr></thead><tbody>
+        <tr><th scope="row">1. Roadmap and portfolio views</th><td>1</td><td>3</td><td>—</td></tr>
+        <tr><th scope="row">2. Feedback synthesis and specs</th><td>1</td><td>3</td><td>—</td></tr>
+        <tr><th scope="row">3. Requirements-to-tests review</th><td>3</td><td>—</td><td>3</td></tr>
+        <tr><th scope="row">4. Local snapshot review</th><td>3</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">5. Review across tests, controls and claims</th><td>3</td><td>—</td><td>—</td></tr>
+      </tbody></table></details>
+ <aside><h3 id="chain-title">Sharing a report</h3><p>Inspect names, record IDs and paths before sharing. <a href="#report-handoff">Handoff to MirroredRelease</a></p><p id="report-handoff">For a MirroredRelease handoff, put a copy of the report at the same relative path in both staging directories. The release team still needs to check the findings and gaps.</p></aside></section>
+ <section id="play" class="block"><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-6q1-5 4-5ZM6 11h4M8 9v4m7-1h.1m2-2h.1"/></svg><h2>The Open Seam</h2><p>Find the links that need review in three fictional cases. Play against the clock or practice at your own pace.</p></div><a class="button primary" href="play/index.html">Play a round</a></section></main><footer class="wrap"><span>OmniMesh · <bdi>QidarSarhan/release-thread · v0.1.0</bdi></span><a href="license.txt">Apache-2.0 license</a><a class="language" href="ar/index.html" hreflang="ar" lang="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>العربية</a></footer>
 <!-- Launch coordinates
 https://github.com/QidarSarhan/release-thread
 https://github.com/QidarSarhan/release-thread/issues
 https://github.com/QidarSarhan/release-thread/discussions
 https://github.com/QidarSarhan/release-thread/releases
---><script>(function runScene() {
-  const scene = document.querySelector('.scene');
-  if (!scene || !('IntersectionObserver' in window)) return;
-  const replay = scene.querySelector('.replay');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let started = false;
-  function sync() {
-    scene.classList.toggle('in-view', visible && !document.hidden);
-    replay.hidden = motion.matches;
-    if (motion.matches) scene.classList.remove('playing');
-    else if (visible && !document.hidden && !started) {
-      started = true;
-      scene.classList.add('playing');
-    }
-  }
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(scene);
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', sync);
-  replay.addEventListener('click', () => {
-    if (motion.matches) return;
-    scene.classList.remove('playing');
-    void scene.offsetWidth;
-    scene.classList.add('playing');
-  });
-})();
-(function runWalkthrough(product, ar) {
-  const L=(en,a)=>ar?a:en;
-  const byId=id=>document.getElementById(id);
-  const status=byId('demo-status');
-  const cash=byId('cash-outcome');
-  const release=byId('release-results');
-  if (cash) {
-    cash.hidden=true;
-    byId('ready-note').hidden=false;
-    document.querySelector('.v5-controls').hidden=false;
-    byId('apply').onclick=()=>{
-      cash.hidden=false;
-      byId('ready-note').hidden=true;
-      status.textContent=L('Expected amended closing cash: May USD 6,000, June USD 18,000.','الرصيد المتوقع بعد التعديل: 6,000 دولار في مايو و18,000 دولار في يونيو.');
-    };
-    byId('pending').onclick=()=>{
-      cash.hidden=true;
-      byId('ready-note').hidden=true;
-      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ ووجود التحصيل في الخطة الأساسية قبل عرض النتائج المالية.');
-    };
-  }
-  if (release) {
-    const controls=byId('release-controls');
-    for (const result of release.children) result.hidden=true;
-    controls.hidden=false;
-    controls.onclick=(event)=>{
-      const button=event.target.closest('button[data-stage]');
-      if (!button) return;
-      const stage=Number(button.dataset.stage);
-      Array.from(release.children).forEach((result,i)=>{result.hidden=i!==stage;});
-      controls.querySelectorAll('button').forEach((control)=>control.setAttribute('aria-pressed',String(control===button)));
-      status.textContent=stage ? L('Four records reviewed. One historical coverage gap remains.','رُوجعت أربعة سجلات وبقيت فجوة تاريخية واحدة.') :
-        L('Four records need review. The date-format check is unrelated.','تحتاج أربعة سجلات إلى مراجعة. فحص تنسيق التاريخ غير مرتبط بالتغيير.');
-    };
-  }
-  const section=byId('checklist');
-  const checks=Array.from(section.querySelectorAll('input[type=checkbox]'));
-  const fields=Array.from(section.querySelectorAll('input[type=text]'));
-  const preview=byId('card-preview');
-  const cardStatus=byId('card-status');
-  const key=product+'-review-card-v1';
-  function update() {
-    preview.value=[L('Practice sample','مثال للتدرّب'), ...checks.map(box=>(box.checked?'[x] ':'[ ] ')+box.nextElementSibling.textContent),
-      ...fields.filter(field=>field.value.trim()).map(field=>field.parentElement.firstChild.textContent+' · '+field.value.trim())].join('\n');
-  }
-  try {
-    const saved=JSON.parse(localStorage.getItem(key));
-    if (saved && Array.isArray(saved.checks) && Array.isArray(saved.fields)) {
-      checks.forEach((box,i)=>{box.checked=saved.checks[i]===true;});
-      fields.forEach((field,i)=>{field.value=String(saved.fields[i]??'').slice(0,100);});
-    }
-  } catch {}
-  section.addEventListener('input',update);
-  byId('save-card').onclick=()=>{
-    try {
-      localStorage.setItem(key,JSON.stringify({checks:checks.map(box=>box.checked),fields:fields.map(field=>field.value)}));
-      cardStatus.textContent=L('Saved on this device.','حُفظت على هذا الجهاز.');
-    } catch { cardStatus.textContent=L('Saving is unavailable. You can download the text card.','يتعذّر الحفظ. يمكنك تنزيل البطاقة النصية.'); }
-  };
-  byId('delete-card').onclick=()=>{
-    try {
-      localStorage.removeItem(key);
-      checks.forEach(box=>{box.checked=false;});
-      fields.forEach(field=>{field.value='';});
-      update();
-      cardStatus.textContent=L('Saved card deleted.','حُذفت البطاقة المحفوظة.');
-    } catch { cardStatus.textContent=L('This browser blocked access to saved cards.','حظر المتصفح الوصول إلى البطاقات المحفوظة.'); }
-  };
-  byId('export-card').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
-    const link=document.createElement('a');
-    link.href=url;
-    link.download=product+'-practice.txt';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
-  update();
-  byId('card-tools').hidden=false;
-})("releasethread",false);</script></body></html>
+--></body></html>

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-labelledby="title">
-  <title id="title">Release Thread</title>
-  <rect width="320" height="64" fill="#EEFBFA"/><g transform="translate(10 8) scale(1.5)"><path fill="#125469" fill-rule="evenodd" d="M2 3h10v10H2Zm3 3v4h4V6Zm15 13h10v10H20Zm3 3v4h4v-4Z"/><path d="M11 8h6v8h8v4M6 17v5h6" fill="none" stroke="#71324E" stroke-width="3"/></g><text x="69" y="43" fill="#112D35" font-family="'Trebuchet MS', 'Segoe UI', sans-serif" font-weight="700" font-size="32" letter-spacing="-.015em">Release Thread</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="32" viewBox="0 0 212 32" role="img" aria-labelledby="title"><title id="title">Release Thread</title><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="#ffba68" d="M3 8C15 8 16 25 29 25"/><path stroke="#ff587f" d="M3 24C16 24 16 7 29 7"/><path stroke="#ff825e" d="M3 16C13 16 19 16 29 16"/></g><text x="45" y="24" font-family="Segoe UI,Arial,sans-serif" letter-spacing="-.8" font-size="23" font-weight="700" fill="#fff7f3">Release Thread</text></svg>
