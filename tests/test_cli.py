@@ -29,11 +29,11 @@ class CliTests(SnapshotFixture, unittest.TestCase):
         skill = (SCRIPT_DIR.parent / "SKILL.md").read_text(encoding="utf-8")
         self.snapshot.rename(self.root / "--before")
         shutil.copytree(self.root / "--before", self.root / "--after")
-        for template in ("validate --root=ROOT --snapshot=SNAPSHOT",
-                         "review --root=ROOT --before=BEFORE --after=AFTER"):
-            self.assertIn(template, skill)
-            args = template.replace("ROOT", ".").replace("SNAPSHOT", "--before")
-            result = self.cli(*args.replace("BEFORE", "--before").replace("AFTER", "--after").split())
+        for example in ("validate --root=releases --snapshot=current",
+                        "review --root=releases --before=previous --after=current"):
+            self.assertIn(example, skill)
+            args = example.replace("--root=releases", "--root=.").replace("--snapshot=current", "--snapshot=--before")
+            result = self.cli(*args.replace("previous", "--before").replace("current", "--after").split())
             self.assertEqual(result.returncode, 0, result.stderr)
 
     def cli(self, *args, script=SCRIPT_DIR / "release_thread.py"):
